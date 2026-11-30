@@ -1104,7 +1104,14 @@ Approx Weight: ${weightKg} KG`;
                   Restricted items may need permits from agencies such as the
                   CFIA or Health Canada, or may be refused
                 </li>
-                <li>DCW&apos;s full prohibited items list.</li>
+                <li>
+                  <Link
+                    href="/prohibited-items"
+                    className="font-bold text-[#f05a28] hover:underline inline-flex items-center gap-1"
+                  >
+                    View DCW&apos;s full prohibited &amp; banned items list →
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

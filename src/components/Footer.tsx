@@ -107,6 +107,7 @@ const sections: Section[] = [
     links: [
       { label: "About Us", href: "/about-us" },
       { label: "FAQ", href: "/faq" },
+      { label: "Prohibited Items", href: "/prohibited-items", highlight: true },
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms & Conditions", href: "/terms-and-conditions" },
     ],
