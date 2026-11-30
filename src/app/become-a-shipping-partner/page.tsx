@@ -81,6 +81,12 @@ export default function ShippingPartnerPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (!formData.phone.trim()) {
+      toast.error("Please enter a valid phone number.");
+      return;
+    }
+
     setStatus("loading");
 
     try {
@@ -596,11 +602,16 @@ export default function ShippingPartnerPage() {
                     </label>
                     <input
                       type="tel"
+                      inputMode="numeric"
+                      pattern="[0-9]+"
                       required
-                      placeholder="e.g. +91 98000 00000"
+                      placeholder="e.g. 919800000000"
                       value={formData.phone}
                       onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
+                        setFormData({
+                          ...formData,
+                          phone: e.target.value.replace(/\D/g, ""),
+                        })
                       }
                       className="w-full px-4 py-3.5 rounded-xl border border-[#d5dcdb] bg-[#eef1f0]/40 text-sm font-semibold text-[#0b2f3a] focus:outline-none focus:ring-2 focus:ring-[#f05a28] focus:bg-white transition"
                     />

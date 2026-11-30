@@ -13,6 +13,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Download,
 } from "lucide-react";
 import { toast } from "react-toastify";
 import api from "../lib/api";
@@ -143,6 +144,94 @@ export default function ContactInquiriesTable() {
       minute: "2-digit",
     });
 
+  /* ------------------------------------------------------------------ */
+  /* DOWNLOAD EXCEL                                                      */
+  /* ------------------------------------------------------------------ */
+  const handleDownloadExcel = async () => {
+    try {
+      // Fetch ALL inquiries (no pagination) so the export is complete.
+      // We use a high limit — adjust if your backend caps it differently.
+      const { data } = await api.get("/inquiries", {
+        params: {
+          status: statusFilter || undefined,
+          search: search || undefined,
+          page: 1,
+          limit: 10000,
+        },
+      });
+
+      // Normalize response shape (bare array | { inquiries: [] } | { data: [] })
+      const rows: Inquiry[] = Array.isArray(data)
+        ? data
+        : data.inquiries || data.data || [];
+
+      if (!rows.length) {
+        toast.info("No inquiries to export.");
+        return;
+      }
+
+      const headers = [
+        "Status",
+        "Name",
+        "Company",
+        "Email",
+        "Phone",
+        "Service",
+        "Message",
+        "Internal Notes",
+        "Received At",
+        "Updated At",
+      ];
+
+      const escapeCsv = (val: unknown) => {
+        if (val === null || val === undefined) return "";
+        const s = String(val).replace(/"/g, '""');
+        return `"${s}"`;
+      };
+
+      const lines = [
+        headers.map(escapeCsv).join(","),
+        ...rows.map((r) =>
+          [
+            r.status,
+            r.name,
+            r.company || "",
+            r.email,
+            r.phone || "",
+            SERVICE_LABELS[r.service || ""] || r.service || "",
+            r.message || "",
+            r.notes || "",
+            r.createdAt ? new Date(r.createdAt).toISOString() : "",
+            r.updatedAt ? new Date(r.updatedAt).toISOString() : "",
+          ]
+            .map(escapeCsv)
+            .join(","),
+        ),
+      ];
+
+      // UTF-8 BOM so Excel renders accents/₹ correctly
+      const csv = "\uFEFF" + lines.join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      const filename = `contact-inquiries-${stamp}.csv`;
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      toast.success(`Exported ${rows.length} inquiries.`);
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to export inquiries.");
+    }
+  };
+
   return (
     <div className="space-y-4">
       {/* Filters */}
@@ -177,6 +266,16 @@ export default function ContactInquiriesTable() {
         >
           <RefreshCw className="w-4 h-4" /> Refresh
         </button>
+
+        {/* DOWNLOAD EXCEL BUTTON */}
+        <button
+          onClick={handleDownloadExcel}
+          className="px-3 py-2 bg-[#1f8a5b] hover:bg-[#176e48] text-white rounded-lg text-sm font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
+          title="Download all inquiries as Excel-compatible CSV"
+        >
+          <Download className="w-4 h-4" /> Download Excel
+        </button>
+
         {newCount > 0 && (
           <span className="bg-[#f05a28] text-white text-xs font-bold px-2.5 py-1 rounded-full">
             {newCount} new

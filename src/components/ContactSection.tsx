@@ -23,6 +23,12 @@ export default function ContactSection() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (!formData.phone.trim()) {
+      toast.error("Please enter a valid phone number.");
+      return;
+    }
+
     setStatus("loading");
 
     try {
@@ -131,14 +137,23 @@ export default function ContactSection() {
               />
             </div>
             <div>
-              <label htmlFor="contact-phone">Phone</label>
+              <label htmlFor="contact-phone">
+                Phone <span className="text-[#f05a28]">*</span>
+              </label>
               <input
                 id="contact-phone"
                 type="tel"
+                inputMode="numeric"
+                pattern="[0-9]+"
                 autoComplete="tel"
+                required
+                placeholder="e.g. 6729683390"
                 value={formData.phone}
                 onChange={(event) =>
-                  setFormData({ ...formData, phone: event.target.value })
+                  setFormData({
+                    ...formData,
+                    phone: event.target.value.replace(/\D/g, ""),
+                  })
                 }
               />
             </div>

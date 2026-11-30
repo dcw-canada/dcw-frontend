@@ -12,6 +12,7 @@ import {
   MapPin,
   Package,
   Calendar,
+  Download,
 } from "lucide-react";
 import { toast } from "react-toastify";
 import api from "../lib/api";
@@ -115,6 +116,101 @@ export default function BookingsTable() {
       minute: "2-digit",
     });
 
+  /* ------------------------------------------------------------------ */
+  /* DOWNLOAD EXCEL  (excludes id & createdAt)                           */
+  /* ------------------------------------------------------------------ */
+  const handleDownloadExcel = () => {
+    try {
+      if (!filteredBookings.length) {
+        toast.info("No bookings to export.");
+        return;
+      }
+
+      const headers = [
+        "AWB No",
+        "Status",
+        "Total Amount (CA$)",
+        "Shipper Name",
+        "Shipper City",
+        "Shipper State",
+        "Shipper Address",
+        "Shipper Phone",
+        "Receiver Name",
+        "Receiver City",
+        "Receiver State",
+        "Receiver Address",
+        "Receiver Phone",
+        "Zone",
+        "Chargeable Weight (KG)",
+        "Total Boxes",
+        "Box Details",
+      ];
+
+      const escapeCsv = (val: unknown) => {
+        if (val === null || val === undefined) return "";
+        const s = String(val).replace(/"/g, '""');
+        return `"${s}"`;
+      };
+
+      const lines = [
+        headers.map(escapeCsv).join(","),
+        ...filteredBookings.map((b) => {
+          const boxDetails = (b.boxes || [])
+            .map(
+              (box: any, i: number) =>
+                `Box #${i + 1}: ${box.weightKg ?? "—"}KG ${box.lengthCm ?? "—"}x${
+                  box.widthCm ?? "—"
+                }x${box.heightCm ?? "—"}cm`,
+            )
+            .join(" | ");
+
+          return [
+            b.awbNo,
+            b.status,
+            b.totalAmount != null ? b.totalAmount.toFixed(2) : "",
+            b.shipper?.shipperName || "",
+            b.shipper?.shipperCity || "",
+            b.shipper?.shipperState || "",
+            b.shipper?.shipperAddress || "",
+            b.shipper?.shipperPhone || "",
+            b.receiver?.receiverName || "",
+            b.receiver?.receiverCity || "",
+            b.receiver?.receiverState || "",
+            b.receiver?.receiverAddress || "",
+            b.receiver?.receiverPhone || "",
+            b.rateDetails?.zone || "",
+            b.rateDetails?.weight ?? "",
+            b.boxes?.length ?? 0,
+            boxDetails,
+          ]
+            .map(escapeCsv)
+            .join(",");
+        }),
+      ];
+
+      // UTF-8 BOM so Excel renders accents/₹ correctly
+      const csv = "\uFEFF" + lines.join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      const filename = `bookings-${stamp}.csv`;
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      toast.success(`Exported ${filteredBookings.length} bookings.`);
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to export bookings.");
+    }
+  };
+
   return (
     <div className="space-y-4">
       {/* Filters */}
@@ -144,6 +240,16 @@ export default function BookingsTable() {
         >
           <RefreshCw className="w-4 h-4" /> Refresh
         </button>
+
+        {/* DOWNLOAD EXCEL BUTTON */}
+        <button
+          onClick={handleDownloadExcel}
+          className="px-3 py-2 bg-[#1f8a5b] hover:bg-[#176e48] text-white rounded-lg text-sm font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
+          title="Download all visible bookings as Excel-compatible CSV"
+        >
+          <Download className="w-4 h-4" /> Download Excel
+        </button>
+
         <span className="text-sm text-[#51626a] ml-auto">
           {filteredBookings.length} total bookings
         </span>

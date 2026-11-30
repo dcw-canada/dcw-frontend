@@ -7,8 +7,11 @@ import QuotesTable from "../../components/QuotesTable";
 import PartnersTable from "../../components/PartnersTable";
 import ContactInquiriesTable from "../../components/ContactInquiriesTable";
 import RateSheetUploader from "../../components/RateSheetUploader";
-import BookingsTable from "../../components/BookingsTable"; // <-- Added Import
+import BookingsTable from "../../components/BookingsTable";
 import BlogManager from "../../components/BlogManager";
+import DashboardOverview from "../../components/DashboardOverview";
+import SettingsPanel from "../../components/SettingsPanel";
+import InvoicesPanel from "../../components/InvoicesPanel";
 import {
   LayoutDashboard,
   Boxes,
@@ -21,7 +24,8 @@ import {
   Plus,
   FolderOpen,
   FileSpreadsheet,
-  Package, // <-- Added Icon
+  Package,
+  Receipt,
 } from "lucide-react";
 
 export default function AdminPage() {
@@ -71,39 +75,7 @@ export default function AdminPage() {
           <div className="max-w-7xl mx-auto">
             {/* DASHBOARD */}
             {activeTab === "dashboard" && (
-              <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
-                  <div className="flex items-center justify-between pb-6 border-b border-[#d5dcdb]">
-                    <div className="flex items-center gap-3">
-                      <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
-                        <LayoutDashboard size={24} />
-                      </div>
-                      <div>
-                        <h2 className="text-2xl font-black text-[#0b2f3a]">
-                          Dashboard
-                        </h2>
-                        <p className="text-xs text-[#51626a] mt-0.5">
-                          Overview of website activities and administrative
-                          tools
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="py-20 flex flex-col items-center justify-center text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-[#eef1f0] text-[#51626a] flex items-center justify-center mb-4 border border-[#d5dcdb]">
-                      <FolderOpen size={30} />
-                    </div>
-                    <h3 className="text-lg font-bold text-[#0b2f3a]">
-                      Dashboard Content Area
-                    </h3>
-                    <p className="text-sm text-[#51626a] mt-1 max-w-md">
-                      This page is ready for your dashboard widgets, analytics
-                      graphs, and performance metrics.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <DashboardOverview onNavigate={setActiveTab} />
             )}
 
             {/* SERVICES */}
@@ -196,7 +168,7 @@ export default function AdminPage() {
               </div>
             )}
 
-            {/* BOOKINGS (NEW) */}
+            {/* BOOKINGS */}
             {activeTab === "bookings" && (
               <div className="space-y-6">
                 <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
@@ -215,6 +187,28 @@ export default function AdminPage() {
                     </div>
                   </div>
                   <BookingsTable />
+                </div>
+              </div>
+            )}
+
+            {/* INVOICES */}
+            {activeTab === "invoices" && (
+              <div className="space-y-6">
+                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
+                  <div className="flex items-center gap-3 pb-6 border-b border-[#d5dcdb] mb-6">
+                    <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
+                      <Receipt size={24} />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black text-[#0b2f3a]">
+                        Invoices
+                      </h2>
+                      <p className="text-xs text-[#51626a] mt-0.5">
+                        Download invoices for confirmed shipments only
+                      </p>
+                    </div>
+                  </div>
+                  <InvoicesPanel />
                 </div>
               </div>
             )}
@@ -318,40 +312,7 @@ export default function AdminPage() {
             )}
 
             {/* SETTINGS */}
-            {activeTab === "settings" && (
-              <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
-                  <div className="flex items-center justify-between pb-6 border-b border-[#d5dcdb]">
-                    <div className="flex items-center gap-3">
-                      <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
-                        <Settings size={24} />
-                      </div>
-                      <div>
-                        <h2 className="text-2xl font-black text-[#0b2f3a]">
-                          Settings
-                        </h2>
-                        <p className="text-xs text-[#51626a] mt-0.5">
-                          System preferences, credentials, and configuration
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="py-20 flex flex-col items-center justify-center text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-[#eef1f0] text-[#51626a] flex items-center justify-center mb-4 border border-[#d5dcdb]">
-                      <Settings size={30} />
-                    </div>
-                    <h3 className="text-lg font-bold text-[#0b2f3a]">
-                      Admin & System Settings
-                    </h3>
-                    <p className="text-sm text-[#51626a] mt-1 max-w-md">
-                      Manage administrator accounts, email notification
-                      preferences, and API keys.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
+            {activeTab === "settings" && <SettingsPanel />}
           </div>
         </main>
       </div>

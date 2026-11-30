@@ -118,56 +118,70 @@ export default function TrustSection() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section py-16 sm:py-24">
         <div className="wrap">
-          <h2 className="reveal">Why partners choose DCW</h2>
-          <div className="reasons-grid">
+          <div className="mb-10 sm:mb-14">
+            <h2 className="reveal text-3xl sm:text-4xl lg:text-[42px] font-black text-[#0b2f3a] leading-[1.22] tracking-tight mb-3">
+              Why partners choose DCW
+            </h2>
+            <p className="text-sm sm:text-base text-[#51626a] leading-relaxed max-w-2xl">
+              Reliable, end-to-end import operations designed to simplify your Canadian courier and freight supply chain.
+            </p>
+          </div>
+          <div className="reasons-grid gap-y-10 sm:gap-y-14 gap-x-12 lg:gap-x-16">
             {reasons.map(([title, description], index) => (
               <article
-                className={`reason reveal delay-${Math.min(500, (index + 1) * 100)}`}
+                className={`reason reveal delay-${Math.min(500, (index + 1) * 100)} group`}
                 key={title}
               >
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <h3 className="text-xl sm:text-[22px] font-black text-[#0b2f3a] leading-snug tracking-tight mb-3.5 group-hover:text-[#f05a28] transition-colors">
+                  {title}
+                </h3>
+                <p className="text-[#51626a] text-sm sm:text-base leading-[1.75]">
+                  {description}
+                </p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section section--paper">
-        <div className="wrap coverage-layout">
-          <div className="reveal-left">
-            <h2>Where we work</h2>
-            <p className="lead">
-              Warehousing in Vancouver and Toronto, with Canada-wide delivery
-              through our delivery partners. We also have partners in India,
-              Pakistan and Sri Lanka.
-            </p>
-            <ul className="coverage-list">
-              <li>
-                <i aria-hidden="true" />
-                <span>
-                  <strong>Warehousing</strong> · Vancouver &amp; Toronto
+      <section className="section section--paper py-16 sm:py-24">
+        <div className="wrap coverage-layout gap-12 lg:gap-16 items-center">
+          <div className="reveal-left space-y-6">
+            <div>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[#0b2f3a] leading-[1.22] tracking-tight mb-4">
+                Where we work
+              </h2>
+              <p className="lead text-base sm:text-lg text-[#51626a] leading-[1.75]">
+                Warehousing in Vancouver and Toronto, with Canada-wide delivery
+                through our delivery partners. We also have partners in India,
+                Pakistan and Sri Lanka.
+              </p>
+            </div>
+            <ul className="coverage-list space-y-4 pt-1">
+              <li className="flex items-start gap-3.5 text-sm sm:text-base leading-relaxed">
+                <i className="mt-1.5 shrink-0" aria-hidden="true" />
+                <span className="leading-relaxed">
+                  <strong className="text-[#0b2f3a] font-bold">Warehousing</strong> · Vancouver &amp; Toronto
                 </span>
               </li>
-              <li>
-                <i aria-hidden="true" />
-                <span>
-                  <strong>Delivery</strong> · Canada-wide via UPS and other Canadian delivery partners
+              <li className="flex items-start gap-3.5 text-sm sm:text-base leading-relaxed">
+                <i className="mt-1.5 shrink-0" aria-hidden="true" />
+                <span className="leading-relaxed">
+                  <strong className="text-[#0b2f3a] font-bold">Delivery</strong> · Canada-wide via UPS and other Canadian delivery partners
                 </span>
               </li>
-              <li>
-                <i aria-hidden="true" />
-                <span>
-                  <strong>International partners</strong> · India, Pakistan, Sri
-                  Lanka
+              <li className="flex items-start gap-3.5 text-sm sm:text-base leading-relaxed">
+                <i className="mt-1.5 shrink-0" aria-hidden="true" />
+                <span className="leading-relaxed">
+                  <strong className="text-[#0b2f3a] font-bold">International partners</strong> · India, Pakistan, Sri Lanka
                 </span>
               </li>
             </ul>
           </div>
           <div
-            className="coverage-map reveal-right"
+            className="coverage-map reveal-right min-h-[320px] sm:min-h-[360px]"
             role="img"
             aria-label="Illustration showing DCW warehousing in Vancouver and Toronto with Canada-wide delivery"
           >

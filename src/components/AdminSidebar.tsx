@@ -12,7 +12,8 @@ import {
   FileText,
   Handshake,
   FileSpreadsheet,
-  Package, // <-- Added
+  Package,
+  Receipt,
 } from "lucide-react";
 
 export type AdminTab =
@@ -23,7 +24,8 @@ export type AdminTab =
   | "partners"
   | "offers"
   | "rates"
-  | "bookings" // <-- Added
+  | "bookings"
+  | "invoices"
   | "blogs"
   | "settings";
 
@@ -43,7 +45,8 @@ export default function AdminSidebar({
     { id: "services" as AdminTab, label: "Services", icon: Boxes },
     { id: "forms" as AdminTab, label: "Forms", icon: ClipboardList },
     { id: "quotes" as AdminTab, label: "Quotes", icon: FileText },
-    { id: "bookings" as AdminTab, label: "Bookings", icon: Package }, // <-- Added
+    { id: "bookings" as AdminTab, label: "Bookings", icon: Package },
+    { id: "invoices" as AdminTab, label: "Invoices", icon: Receipt },
     { id: "partners" as AdminTab, label: "Partners", icon: Handshake },
     { id: "offers" as AdminTab, label: "Offers", icon: Tag },
     { id: "rates" as AdminTab, label: "Rate Sheet", icon: FileSpreadsheet },
