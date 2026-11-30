@@ -182,6 +182,18 @@ const WA_I2C =
   "https://wa.me/16729683390?text=" +
   encodeURIComponent("Hi DCW, I'd like help shipping from India to Canada.");
 
+const WA_COMMERCIAL =
+  "https://wa.me/16729683390?text=" +
+  encodeURIComponent(
+    "Hi DCW, I would like to inquire about commercial and e-commerce shipping from India to Canada."
+  );
+
+const WA_CARGO =
+  "https://wa.me/16729683390?text=" +
+  encodeURIComponent(
+    "Hi DCW, I would like to inquire about larger cargo and pallet shipments from India to Canada."
+  );
+
 export default function IndiaToCanadaPage() {
   // Rate Estimator State
   const [calcWeight, setCalcWeight] = useState("");
@@ -264,6 +276,10 @@ export default function IndiaToCanadaPage() {
 
   const handleFormSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!phone.trim()) {
+      toast.error("Please enter your phone number.");
+      return;
+    }
     if (!consent) {
       toast.error("Please agree so we can reply to your quote.");
       return;
@@ -549,13 +565,15 @@ Approx Weight: ${weightKg} KG`;
                   </li>
                 </ul>
               </div>
-              <button
-                type="button"
-                onClick={() => scrollToForm("Commercial goods")}
-                className="w-full mt-6 text-center bg-[#f05a28] hover:bg-[#c2410c] text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer"
+              <a
+                href={WA_COMMERCIAL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full mt-6 inline-flex items-center justify-center gap-2 bg-[#1f8a5b] hover:bg-[#186f49] text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
-                Get a quote
-              </button>
+                <WhatsAppIcon size={18} />
+                <span>Contact Us</span>
+              </a>
             </div>
 
             {/* Card 3: Larger Cargo */}
@@ -596,13 +614,15 @@ Approx Weight: ${weightKg} KG`;
                   </li>
                 </ul>
               </div>
-              <button
-                type="button"
-                onClick={() => scrollToForm("Larger cargo")}
-                className="w-full mt-6 text-center bg-[#f05a28] hover:bg-[#c2410c] text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer"
+              <a
+                href={WA_CARGO}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full mt-6 inline-flex items-center justify-center gap-2 bg-[#1f8a5b] hover:bg-[#186f49] text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
-                Get a quote
-              </button>
+                <WhatsAppIcon size={18} />
+                <span>Contact Us</span>
+              </a>
             </div>
           </div>
         </div>
@@ -1494,13 +1514,16 @@ Approx Weight: ${weightKg} KG`;
 
               <div>
                 <label className="text-[11px] font-bold uppercase tracking-wider text-[#51626a] block mb-1">
-                  Phone / WhatsApp <span className="text-[10px] font-normal lowercase">(opt)</span>
+                  Phone / WhatsApp <span className="text-[#f05a28]">*</span>
                 </label>
                 <input
                   type="tel"
-                  placeholder="+1 (604) 555-0123"
+                  inputMode="numeric"
+                  pattern="[0-9]+"
+                  required
+                  placeholder="e.g. 6045550123"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                   className="w-full px-3 py-2 rounded-lg border border-[#d5dcdb] text-sm focus:outline-none focus:ring-2 focus:ring-[#f05a28]"
                 />
               </div>
