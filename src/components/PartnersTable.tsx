@@ -13,6 +13,7 @@ import {
   Truck,
   Boxes,
   Globe2,
+  Download,
 } from "lucide-react";
 import { toast } from "react-toastify";
 import api from "../lib/api";
@@ -115,6 +116,86 @@ export default function PartnersTable() {
     }
   };
 
+  /* ------------------------------------------------------------------ */
+  /* DOWNLOAD EXCEL  (excludes _id)                                      */
+  /* ------------------------------------------------------------------ */
+  const handleDownloadExcel = () => {
+    try {
+      if (!partners.length) {
+        toast.info("No partner applications to export.");
+        return;
+      }
+
+      const headers = [
+        "Status",
+        "Company Name",
+        "Contact Name",
+        "Email",
+        "Phone",
+        "Business Type",
+        "Monthly Volume",
+        "Headquarters Country",
+        "Origin Lanes",
+        "Primary Service",
+        "Additional Details",
+        "Internal Notes",
+        // "Created At",
+      ];
+
+      const escapeCsv = (val: unknown) => {
+        if (val === null || val === undefined) return "";
+        const s = String(val).replace(/"/g, '""');
+        return `"${s}"`;
+      };
+
+      const lines = [
+        headers.map(escapeCsv).join(","),
+        ...partners.map((p) =>
+          [
+            p.status,
+            p.companyName || "",
+            p.contactName || "",
+            p.email || "",
+            p.phone || "",
+            p.businessType || "",
+            volumeLabels[p.estimatedMonthlyVolume] ||
+              p.estimatedMonthlyVolume ||
+              "",
+            p.headquartersCountry || "",
+            p.originLanes || "",
+            p.primaryService || "",
+            p.additionalDetails || "",
+            p.adminNotes || "",
+            // p.createdAt ? new Date(p.createdAt).toISOString() : "",
+          ]
+            .map(escapeCsv)
+            .join(","),
+        ),
+      ];
+
+      // UTF-8 BOM so Excel renders accents/₹ correctly
+      const csv = "\uFEFF" + lines.join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      const filename = `partners-${stamp}.csv`;
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      toast.success(`Exported ${partners.length} partner applications.`);
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to export partners.");
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
@@ -127,19 +208,32 @@ export default function PartnersTable() {
               {partners.length} total · B2B shipping partnership applications
             </p>
           </div>
-          <button
-            onClick={fetchPartners}
-            disabled={loading}
-            className="bg-[#0b2f3a] hover:bg-[#14434f] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md flex items-center gap-2 disabled:opacity-50"
-          >
-            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
-            Refresh
-          </button>
+          <div className="flex items-center gap-2">
+            {/* DOWNLOAD EXCEL BUTTON */}
+            <button
+              onClick={handleDownloadExcel}
+              className="bg-[#1f8a5b] hover:bg-[#176e48] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md flex items-center gap-2"
+              title="Download all partner applications as Excel-compatible CSV"
+            >
+              <Download size={15} />
+              Download Excel
+            </button>
+
+            <button
+              onClick={fetchPartners}
+              disabled={loading}
+              className="bg-[#0b2f3a] hover:bg-[#14434f] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md flex items-center gap-2 disabled:opacity-50"
+            >
+              <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+              Refresh
+            </button>
+          </div>
         </div>
 
         {partners.length === 0 && !loading && (
           <div className="py-16 text-center text-sm text-[#51626a]">
-            No partner applications yet. They will appear here as soon as businesses submit the form.
+            No partner applications yet. They will appear here as soon as
+            businesses submit the form.
           </div>
         )}
 
@@ -164,7 +258,8 @@ export default function PartnersTable() {
                     </div>
                     <div className="text-xs text-[#51626a] mt-0.5">
                       {p.headquartersCountry} → Canada ·{" "}
-                      {volumeLabels[p.estimatedMonthlyVolume] || p.estimatedMonthlyVolume}
+                      {volumeLabels[p.estimatedMonthlyVolume] ||
+                        p.estimatedMonthlyVolume}
                     </div>
                   </div>
 
@@ -191,7 +286,9 @@ export default function PartnersTable() {
                     Details{" "}
                     <ChevronDown
                       size={14}
-                      className={isOpen ? "rotate-180 transition" : "transition"}
+                      className={
+                        isOpen ? "rotate-180 transition" : "transition"
+                      }
                     />
                   </button>
                 </div>
@@ -203,27 +300,34 @@ export default function PartnersTable() {
                         <div className="font-bold uppercase text-[#14434f] tracking-wider">
                           Business Type
                         </div>
-                        <div className="mt-1 text-[#0b2f3a]">{p.businessType}</div>
+                        <div className="mt-1 text-[#0b2f3a]">
+                          {p.businessType}
+                        </div>
                       </div>
                       <div>
                         <div className="font-bold uppercase text-[#14434f] tracking-wider">
                           Monthly Volume
                         </div>
                         <div className="mt-1 text-[#0b2f3a]">
-                          {volumeLabels[p.estimatedMonthlyVolume] || p.estimatedMonthlyVolume}
+                          {volumeLabels[p.estimatedMonthlyVolume] ||
+                            p.estimatedMonthlyVolume}
                         </div>
                       </div>
                       <div>
                         <div className="font-bold uppercase text-[#14434f] tracking-wider">
                           Origin Lanes
                         </div>
-                        <div className="mt-1 text-[#0b2f3a]">{p.originLanes || "—"}</div>
+                        <div className="mt-1 text-[#0b2f3a]">
+                          {p.originLanes || "—"}
+                        </div>
                       </div>
                       <div>
                         <div className="font-bold uppercase text-[#14434f] tracking-wider">
                           Primary Service
                         </div>
-                        <div className="mt-1 text-[#0b2f3a]">{p.primaryService}</div>
+                        <div className="mt-1 text-[#0b2f3a]">
+                          {p.primaryService}
+                        </div>
                       </div>
                     </div>
 
@@ -264,7 +368,10 @@ export default function PartnersTable() {
                         rows={2}
                         value={editNotes[p._id] ?? p.adminNotes ?? ""}
                         onChange={(e) =>
-                          setEditNotes({ ...editNotes, [p._id]: e.target.value })
+                          setEditNotes({
+                            ...editNotes,
+                            [p._id]: e.target.value,
+                          })
                         }
                         placeholder="Add internal notes for this partner..."
                         className="w-full text-xs p-3 rounded-lg border border-[#d5dcdb] focus:outline-none focus:ring-2 focus:ring-[#f05a28] bg-white"

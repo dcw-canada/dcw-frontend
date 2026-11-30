@@ -12,6 +12,7 @@ import {
   Trash2,
   Save,
   ChevronDown,
+  Download,
 } from "lucide-react";
 import { toast } from "react-toastify";
 import api from "../lib/api";
@@ -109,6 +110,88 @@ export default function QuotesTable() {
     }
   };
 
+  /* ------------------------------------------------------------------ */
+  /* DOWNLOAD EXCEL  (ID excluded — all other fields included)           */
+  /* ------------------------------------------------------------------ */
+  const handleDownloadExcel = () => {
+    try {
+      if (!quotes.length) {
+        toast.info("No quotes to export.");
+        return;
+      }
+
+      const headers = [
+        "Status",
+        "Name",
+        "Company",
+        "Email",
+        "Phone",
+        "Shipment Mode",
+        "Origin Country",
+        "Destination City",
+        "Cargo Type",
+        "Weight (kg)",
+        "Package Count",
+        "Timeline",
+        "Special Requirements",
+        "Internal Notes",
+        // "Created At",
+      ];
+
+      const escapeCsv = (val: unknown) => {
+        if (val === null || val === undefined) return "";
+        const s = String(val).replace(/"/g, '""');
+        return `"${s}"`;
+      };
+
+      const lines = [
+        headers.map(escapeCsv).join(","),
+        ...quotes.map((q) =>
+          [
+            q.status,
+            q.name,
+            q.company || "",
+            q.email,
+            q.phone,
+            q.shipmentMode,
+            q.originCountry,
+            q.destinationCity,
+            q.cargoType,
+            q.weightKg || "",
+            q.packageCount || "",
+            q.timeline || "",
+            q.specialRequirements || "",
+            q.adminNotes || "",
+            // q.createdAt ? new Date(q.createdAt).toISOString() : "",
+          ]
+            .map(escapeCsv)
+            .join(","),
+        ),
+      ];
+
+      // UTF-8 BOM so Excel renders accents/₹ correctly
+      const csv = "\uFEFF" + lines.join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      const filename = `quotes-${stamp}.csv`;
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      toast.success(`Exported ${quotes.length} quotes.`);
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to export quotes.");
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
@@ -121,14 +204,26 @@ export default function QuotesTable() {
               {quotes.length} total · All shipment quote submissions
             </p>
           </div>
-          <button
-            onClick={fetchQuotes}
-            disabled={loading}
-            className="bg-[#0b2f3a] hover:bg-[#14434f] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md flex items-center gap-2 disabled:opacity-50"
-          >
-            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
-            Refresh
-          </button>
+          <div className="flex items-center gap-2">
+            {/* DOWNLOAD EXCEL BUTTON */}
+            <button
+              onClick={handleDownloadExcel}
+              className="bg-[#1f8a5b] hover:bg-[#176e48] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md flex items-center gap-2"
+              title="Download all quotes as Excel-compatible CSV"
+            >
+              <Download size={15} />
+              Download Excel
+            </button>
+
+            <button
+              onClick={fetchQuotes}
+              disabled={loading}
+              className="bg-[#0b2f3a] hover:bg-[#14434f] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md flex items-center gap-2 disabled:opacity-50"
+            >
+              <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+              Refresh
+            </button>
+          </div>
         </div>
 
         {quotes.length === 0 && !loading && (
