@@ -25,23 +25,29 @@ interface Booking {
   totalAmount: number;
   status: "PENDING" | "CONFIRMED" | "CANCELLED";
   createdAt: string;
+  paidAt?: string;
+  dueDate?: string;
 }
 
 const DCW = {
-  name: "DCW SOLUTIONS INC",
-  address: "115-6086 RUSS BAKER WAY",
-  city: "RICHMOND BC V7B1B4",
+  name: "DCWSolutions Inc.",
+  fullAddress: "115-6086 RUSS BAKER WAY, RICHMOND BC V7B1B4, CANADA",
+  gst: "123456789 RT0001",
+  email: "info@dcwsolutions.ca",
+  website: "www.dcwsolutions.ca",
   logo: "/images/logo-icon.svg",
 };
 
-const formatMoney = (n: number | undefined) => `US$${(n ?? 0).toFixed(2)}`;
+const formatMoney = (n: number | undefined) => `CA$${(n ?? 0).toFixed(2)}`;
 
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-US", {
+const formatDate = (iso: string | undefined) => {
+  if (!iso) return "—";
+  return new Date(iso).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "2-digit",
   });
+};
 
 const totalBoxes = (b: Booking) =>
   (b.boxes || []).reduce((sum, box) => sum + Number(box.quantity ?? 1), 0);
@@ -83,7 +89,7 @@ export default function InvoicesPanel() {
 
   const printInvoice = (b: Booking) => {
     const html = buildInvoiceHTML(b);
-    const win = window.open("", "_blank", "width=900,height=1000");
+    const win = window.open("", "_blank", "width=900,height=1100");
     if (!win) {
       toast.error(
         "Pop-up blocked. Please allow pop-ups to download the invoice.",
@@ -103,6 +109,7 @@ export default function InvoicesPanel() {
 
   return (
     <div className="space-y-4">
+      {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#51626a]" />
@@ -125,6 +132,7 @@ export default function InvoicesPanel() {
         </span>
       </div>
 
+      {/* Table */}
       <div className="border border-[#d5dcdb] rounded-xl overflow-hidden bg-white">
         {loading ? (
           <div className="flex items-center justify-center py-16 text-[#51626a]">
@@ -217,9 +225,10 @@ export default function InvoicesPanel() {
         )}
       </div>
 
+      {/* Preview Modal */}
       {preview && (
         <div className="fixed inset-0 z-50 bg-[#0b2f3a]/60 flex items-start justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl w-full max-w-4xl shadow-2xl">
+          <div className="bg-white rounded-2xl w-full max-w-[850px] shadow-2xl">
             <div className="flex items-center justify-between px-6 py-4 border-b border-[#d5dcdb] sticky top-0 bg-white z-10">
               <h2 className="font-bold text-[#0b2f3a]">
                 Invoice Preview —{" "}
@@ -235,17 +244,16 @@ export default function InvoicesPanel() {
               </button>
             </div>
 
-            <div className="p-6 bg-[#eef1f0]">
+            <div className="p-0 bg-white">
               <div
-                className="bg-white shadow-lg mx-auto"
-                style={{ maxWidth: "800px" }}
+                className="bg-white mx-auto"
                 dangerouslySetInnerHTML={{
                   __html: buildInvoiceBodyHTML(preview),
                 }}
               />
             </div>
 
-            <div className="px-6 py-4 border-t border-[#d5dcdb] flex justify-end gap-2">
+            <div className="px-6 py-4 border-t border-[#d5dcdb] flex justify-end gap-2 bg-white rounded-b-2xl">
               <button
                 onClick={() => setPreview(null)}
                 className="px-4 py-2 bg-[#eef1f0] rounded-lg text-sm font-semibold hover:bg-[#d5dcdb]"
@@ -277,120 +285,190 @@ function buildInvoiceBodyHTML(b: Booking): string {
     0,
   );
   const qty = totalBoxes(b) || 1;
-  const rate = b.totalAmount ?? 0;
+  const amount = b.totalAmount ?? 0;
 
-  const itemsRows = `
-    <tr>
-      <td style="padding:14px 12px;border-bottom:1px solid #e5e7eb;color:#0b2f3a;">India to Canada Door to Door</td>
-      <td style="padding:14px 12px;border-bottom:1px solid #e5e7eb;color:#0b2f3a;text-align:center;">${qty}</td>
-      <td style="padding:14px 12px;border-bottom:1px solid #e5e7eb;color:#0b2f3a;text-align:right;font-family:'Courier New',monospace;">${formatMoney(rate)}</td>
-      <td style="padding:14px 12px;border-bottom:1px solid #e5e7eb;color:#0b2f3a;text-align:right;font-family:'Courier New',monospace;font-weight:600;">${formatMoney(rate * qty)}</td>
-    </tr>`;
+  // Package details table rows
+  const packageRows = boxes.length
+    ? boxes
+        .map(
+          (box: any, i: number) => `
+      <tr style="border-bottom:1px solid #f3f4f6;page-break-inside:avoid;">
+        <td style="padding:10px 16px;font-size:12px;color:#0b2f3a;">Box #${i + 1}</td>
+        <td style="padding:10px 16px;font-size:12px;color:#0b2f3a;">${box.weightKg ?? "—"} kg</td>
+        <td style="padding:10px 16px;font-size:12px;color:#0b2f3a;">${box.lengthCm ?? "—"} × ${box.widthCm ?? "—"} × ${box.heightCm ?? "—"}</td>
+        <td style="padding:10px 16px;font-size:12px;color:#0b2f3a;">Air Freight</td>
+      </tr>`,
+        )
+        .join("")
+    : `<tr><td colspan="4" style="padding:10px 16px;font-size:12px;color:#51626a;">No package details available.</td></tr>`;
 
-  const boxDetails = boxes.length
-    ? `
-    <div style="margin-top:24px;">
-      <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Package Details</div>
-      <table style="width:100%;border-collapse:collapse;font-size:12px;color:#0b2f3a;">
-        <thead>
-          <tr style="background:#eef1f0;">
-            <th style="text-align:left;padding:6px 8px;border:1px solid #d5dcdb;">Box #</th>
-            <th style="text-align:right;padding:6px 8px;border:1px solid #d5dcdb;">Weight</th>
-            <th style="text-align:right;padding:6px 8px;border:1px solid #d5dcdb;">Dimensions</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${boxes
-            .map(
-              (box: any, i: number) => `
-            <tr>
-              <td style="padding:6px 8px;border:1px solid #d5dcdb;font-weight:600;">Box #${i + 1}</td>
-              <td style="padding:6px 8px;border:1px solid #d5dcdb;text-align:right;">${box.weightKg ?? "—"} kg</td>
-              <td style="padding:6px 8px;border:1px solid #d5dcdb;text-align:right;">${box.lengthCm ?? "—"} × ${box.widthCm ?? "—"} × ${box.heightCm ?? "—"} cm</td>
-            </tr>`,
-            )
-            .join("")}
-        </tbody>
-      </table>
-    </div>`
-    : "";
+  // Main item description row
+  const mainItemDetails = boxes.length
+    ? boxes
+        .map(
+          (box: any, i: number) =>
+            `<div style="font-size:11px;color:#51626a;margin-top:4px;">${box.quantity ?? 1} Box | ${box.weightKg ?? "—"} kg ${
+              box.lengthCm
+                ? `| ${box.lengthCm} × ${box.widthCm} × ${box.heightCm} cm`
+                : ""
+            } | AWB: ${b.awbNo}</div>`,
+        )
+        .join("")
+    : `<div style="font-size:11px;color:#51626a;margin-top:4px;">1 Box | ${totalWeight} kg | AWB: ${b.awbNo}</div>`;
 
   return `
-    <div style="padding:48px 56px;font-family:'Helvetica Neue',Arial,sans-serif;color:#0b2f3a;background:#ffffff;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0b2f3a;padding-bottom:24px;">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <img src="${DCW.logo}" alt="DCW" style="width:52px;height:52px;object-fit:contain;" />
-          <div>
-            <div style="font-size:22px;font-weight:900;letter-spacing:-0.02em;color:#0b2f3a;">DCW</div>
-            <div style="font-size:14px;font-weight:600;color:#51626a;">Solutions Inc.</div>
+    <div style="font-family:'Helvetica Neue',Arial,sans-serif;color:#0b2f3a;background:#ffffff;width:100%;display:flex;flex-direction:column;flex:1;line-height:1.4;text-align:left;">
+
+      <!-- 1. TOP DARK HEADER -->
+      <div style="background:#1a2536;min-height:88px;padding:22px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="${DCW.logo}" alt="DCW" style="display:block;flex-shrink:0;width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px;padding:5px;box-sizing:border-box;" />
+          <div style="font-size:22px;line-height:1;font-weight:900;color:#ffffff;letter-spacing:-0.02em;white-space:nowrap;">DCW<span style="font-weight:400;">Solutions Inc.</span></div>
+        </div>
+        <div style="font-size:26px;line-height:1;font-weight:900;color:#f05a28;letter-spacing:0.04em;">INVOICE</div>
+      </div>
+
+      <!-- 2. SUB-HEADER -->
+      <div style="padding:20px 40px;display:flex;justify-content:space-between;align-items:flex-start;gap:32px;border-bottom:2px solid #f05a28;">
+        <div style="flex:1;min-width:0;font-size:11px;color:#51626a;line-height:1.8;">
+          <div>${DCW.fullAddress}</div>
+          <div>GST/HST No.: ${DCW.gst}</div>
+          <div>${DCW.email} | ${DCW.website}</div>
+        </div>
+        <div style="flex-shrink:0;font-size:11px;text-align:right;line-height:1.8;white-space:nowrap;">
+          <div><span style="font-weight:800;color:#1a2536;">Invoice #</span> <span style="font-family:'Courier New',monospace;font-weight:700;">${b.awbNo}</span></div>
+          <div><span style="color:#51626a;">Date:</span> ${formatDate(b.createdAt)}</div>
+          <div><span style="color:#51626a;">Due Date:</span> ${formatDate(
+            b.dueDate ||
+              new Date(
+                new Date(b.createdAt).getTime() + 30 * 24 * 60 * 60 * 1000,
+              ).toISOString(),
+          )}</div>
+          <div><span style="color:#51626a;">Paid On:</span> ${formatDate(b.paidAt || b.createdAt)}</div>
+        </div>
+      </div>
+
+      <!-- 3. FROM / BILL TO -->
+      <div style="padding:24px 40px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;">
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">FROM</div>
+          <div style="font-size:13px;font-weight:800;color:#1a2536;">${DCW.name.toUpperCase()}</div>
+          <div style="font-size:12px;color:#51626a;line-height:1.6;margin-top:4px;">
+            115-6086 Russ Baker Way<br/>
+            Richmond, BC V7B 1B4<br/>
+            Canada
           </div>
         </div>
-        <div style="text-align:right;">
-          <div style="font-size:32px;font-weight:900;color:#f05a28;letter-spacing:0.02em;">INVOICE</div>
-          <div style="font-size:13px;font-family:'Courier New',monospace;color:#0b2f3a;font-weight:700;margin-top:2px;"># ${b.awbNo}</div>
-        </div>
-      </div>
-
-      <div style="display:flex;justify-content:space-between;margin-top:28px;">
-        <div>
-          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">From</div>
-          <div style="font-size:14px;font-weight:800;color:#0b2f3a;">${DCW.name}</div>
-          <div style="font-size:12px;color:#51626a;line-height:1.5;">${DCW.address}<br/>${DCW.city}</div>
-        </div>
-        <div style="text-align:right;min-width:260px;">
-          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Bill To</div>
-          <div style="font-size:14px;font-weight:800;color:#0b2f3a;">${b.shipper?.shipperName ?? "Customer"}</div>
-          <div style="font-size:12px;color:#51626a;line-height:1.5;">
-            ${b.shipper?.shipperAddress ?? ""}
-            ${b.shipper?.shipperCity ? "<br/>" + b.shipper.shipperCity + (b.shipper.shipperState ? ", " + b.shipper.shipperState : "") : ""}
-            ${b.shipper?.shipperPhone ? "<br/>" + b.shipper.shipperPhone : ""}
+        <div style="flex:1;min-width:0;text-align:right;overflow-wrap:break-word;">
+          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">BILL TO</div>
+          <div style="font-size:13px;font-weight:800;color:#1a2536;">${b.shipper?.shipperName ?? "Customer"}</div>
+          <div style="font-size:12px;color:#51626a;line-height:1.6;margin-top:4px;">
+            ${b.shipper?.shipperAddress ?? "—"}<br/>
+            ${b.shipper?.shipperCity ? b.shipper.shipperCity + ", " + b.shipper.shipperState + ", India" : ""}<br/>
+            Phone: ${b.shipper?.shipperPhone ?? "—"}
           </div>
         </div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;margin-top:28px;background:#eef1f0;padding:16px 20px;border-radius:10px;">
+      <!-- 4. AWB STRIP -->
+      <div style="margin:0 40px;background:#f8fafc;border-radius:8px;padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
         <div>
-          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;">Date</div>
-          <div style="font-size:13px;font-weight:700;color:#0b2f3a;margin-top:3px;">${formatDate(b.createdAt)}</div>
+          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;">AWB NO.</div>
+          <div style="font-size:13px;font-weight:900;color:#1a2536;font-family:'Courier New',monospace;margin-top:6px;">${b.awbNo}</div>
         </div>
         <div>
-          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;">AWB No</div>
-          <div style="font-size:13px;font-weight:700;color:#0b2f3a;font-family:'Courier New',monospace;margin-top:3px;">${b.awbNo}</div>
+          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;">SHIP DATE</div>
+          <div style="font-size:13px;font-weight:700;color:#1a2536;margin-top:6px;">${formatDate(b.createdAt)}</div>
         </div>
         <div>
-          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;">Ship To</div>
-          <div style="font-size:13px;font-weight:700;color:#0b2f3a;margin-top:3px;">${b.receiver?.receiverCity ?? "—"}, Canada</div>
+          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;">SHIP TO</div>
+          <div style="font-size:13px;font-weight:700;color:#1a2536;margin-top:6px;">${b.receiver?.receiverCity ?? "—"}, Canada</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;">Balance Due</div>
-          <div style="font-size:18px;font-weight:900;color:#f05a28;margin-top:1px;">${formatMoney(b.totalAmount)}</div>
+          <div style="font-size:10px;font-weight:800;color:#51626a;letter-spacing:0.1em;text-transform:uppercase;">AMOUNT PAID</div>
+          <div style="font-size:15px;font-weight:900;color:#1f8a5b;margin-top:5px;white-space:nowrap;">${formatMoney(amount)}</div>
         </div>
       </div>
 
-      <table style="width:100%;border-collapse:collapse;margin-top:28px;">
-        <thead>
-          <tr style="background:#0b2f3a;">
-            <th style="text-align:left;padding:10px 12px;font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#ffffff;">Item</th>
-            <th style="text-align:center;padding:10px 12px;font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#ffffff;">Qty</th>
-            <th style="text-align:right;padding:10px 12px;font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#ffffff;">Rate</th>
-            <th style="text-align:right;padding:10px 12px;font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#ffffff;">Amount</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${itemsRows}
+      <!-- 5. ITEM TABLE -->
+      <div style="padding:24px 40px 12px;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:#1a2536;color:#ffffff;">
+              <th style="text-align:left;padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:0.05em;">Item Description</th>
+              <th style="text-align:center;padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:0.05em;width:60px;">Qty</th>
+              <th style="text-align:right;padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:0.05em;width:120px;white-space:nowrap;">Rate (CAD)</th>
+              <th style="text-align:right;padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:0.05em;width:120px;white-space:nowrap;">Amount (CAD)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #e5e7eb;">
+              <td style="padding:14px 16px;font-size:12px;color:#1a2536;vertical-align:top;">
+                <div style="font-weight:700;margin-bottom:2px;">India to Canada — Door to Door Shipping</div>
+                ${mainItemDetails}
+              </td>
+              <td style="padding:14px 16px;font-size:12px;color:#1a2536;text-align:center;vertical-align:top;">${qty}</td>
+              <td style="padding:14px 16px;font-size:12px;color:#1a2536;text-align:right;vertical-align:top;white-space:nowrap;font-family:'Courier New',monospace;">${formatMoney(amount)}</td>
+              <td style="padding:14px 16px;font-size:12px;color:#1a2536;text-align:right;vertical-align:top;white-space:nowrap;font-family:'Courier New',monospace;">${formatMoney(amount)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6. TOTALS BLOCK -->
+      <div style="padding:0 40px;display:flex;justify-content:flex-end;page-break-inside:avoid;">
+        <table style="border-collapse:collapse;min-width:320px;font-size:12px;">
           <tr>
-            <td colspan="3" style="padding:14px 12px;text-align:right;font-weight:800;color:#0b2f3a;">Total:</td>
-            <td style="padding:14px 12px;text-align:right;font-family:'Courier New',monospace;font-weight:900;color:#f05a28;font-size:16px;">${formatMoney(b.totalAmount)}</td>
+            <td style="padding:6px 16px;color:#51626a;">Subtotal</td>
+            <td style="padding:6px 16px;text-align:right;white-space:nowrap;color:#1a2536;font-family:'Courier New',monospace;">${formatMoney(amount)}</td>
           </tr>
-        </tbody>
-      </table>
-
-      ${boxDetails}
-
-      <div style="margin-top:48px;padding-top:16px;border-top:1px solid #d5dcdb;font-size:11px;color:#51626a;text-align:center;">
-        Thank you for choosing DCW Solutions Inc. · ${DCW.address}, ${DCW.city}
-        ${totalWeight > 0 ? `· Total weight: ${totalWeight.toFixed(2)} kg` : ""}
+          <tr>
+            <td style="padding:6px 16px;color:#51626a;">GST (0% — Export Service)</td>
+            <td style="padding:6px 16px;text-align:right;white-space:nowrap;color:#1a2536;font-family:'Courier New',monospace;">CA$0.00</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 16px 10px;color:#51626a;">HST / PST</td>
+            <td style="padding:6px 16px 10px;text-align:right;white-space:nowrap;color:#1a2536;font-family:'Courier New',monospace;">CA$0.00</td>
+          </tr>
+          <tr style="background:#ecfdf5;border-top:2px solid #1a2536;">
+            <td style="padding:10px 16px;font-weight:800;color:#1a2536;">Amount Paid (${formatDate(b.paidAt || b.createdAt)})</td>
+            <td style="padding:10px 16px;text-align:right;white-space:nowrap;font-weight:800;color:#1a2536;font-family:'Courier New',monospace;">− ${formatMoney(amount)}</td>
+          </tr>
+          <tr style="background:#ecfdf5;">
+            <td style="padding:10px 16px;font-weight:900;color:#1a2536;text-transform:uppercase;">BALANCE DUE</td>
+            <td style="padding:10px 16px;text-align:right;white-space:nowrap;font-weight:900;color:#1f8a5b;font-family:'Courier New',monospace;font-size:13px;">CA$0.00</td>
+          </tr>
+        </table>
       </div>
+
+      <!-- 7. PACKAGE DETAILS -->
+      <div style="padding:24px 40px;flex:1;">
+        <div style="font-size:12px;font-weight:900;color:#1a2536;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:12px;">PACKAGE DETAILS</div>
+        <table style="width:100%;border-collapse:collapse;background:#ffffff;table-layout:fixed;">
+          <thead>
+            <tr style="background:#f8fafc;border-bottom:1px solid #e5e7eb;">
+              <th style="text-align:left;padding:10px 16px;font-size:11px;font-weight:700;color:#1a2536;">Box #</th>
+              <th style="text-align:left;padding:10px 16px;font-size:11px;font-weight:700;color:#1a2536;">Weight</th>
+              <th style="text-align:left;padding:10px 16px;font-size:11px;font-weight:700;color:#1a2536;">Dimensions (cm)</th>
+              <th style="text-align:left;padding:10px 16px;font-size:11px;font-weight:700;color:#1a2536;">Service</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${packageRows}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 8. FOOTER -->
+      <div style="background:#1a2536;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:auto;page-break-inside:avoid;">
+        <div style="font-size:10px;color:#a1a1aa;">
+          DCW Solutions Inc. · 115-6086 Russ Baker Way, Richmond BC V7B1B4, Canada · GST/HST: ${DCW.gst}
+        </div>
+        <div style="font-size:10px;color:#a1a1aa;white-space:nowrap;">
+          Page 1 of 1
+        </div>
+      </div>
+
     </div>
   `;
 }
@@ -402,14 +480,41 @@ function buildInvoiceHTML(b: Booking): string {
   <meta charset="utf-8" />
   <title>Invoice ${b.awbNo}</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 0; background: #ffffff; }
-    @media print {
-      @page { size: A4; margin: 0; }
-      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    /* Always portrait; fills A4 or Letter edge to edge */
+    @page { size: portrait; margin: 0; }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    html, body { margin: 0; padding: 0; background: #ffffff; }
+
+    /* Full page; footer stays at the bottom */
+    .invoice-page {
+      width: 100%;
+      min-height: calc((100vh - 2px) / var(--zoom, 1)); /* footer at bottom */
+      display: flex;
+      flex-direction: column;
     }
   </style>
 </head>
-<body>${buildInvoiceBodyHTML(b)}</body>
+<body>
+  <div class="invoice-page">
+    ${buildInvoiceBodyHTML(b)}
+  </div>
+  <script>
+    // Keep the invoice on one page: shrink it only if it is too tall
+    (function () {
+      var page = document.querySelector(".invoice-page");
+      page.style.width = "794px"; // A4 width
+      page.style.minHeight = "0";
+      var zoom = Math.min(1, 1030 / page.scrollHeight); // fits Letter height
+      page.style.width = "";
+      page.style.minHeight = "";
+      page.style.setProperty("--zoom", zoom);
+      page.style.zoom = zoom;
+    })();
+  </script>
+</body>
 </html>`;
 }
