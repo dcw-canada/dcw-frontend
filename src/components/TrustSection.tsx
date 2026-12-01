@@ -207,14 +207,11 @@ export default function TrustSection() {
           </div>
           <div className="resource-grid">
             {resources.map(([kind, title, description]) => (
-              <a className="resource-card group" href="#contact" key={title}>
+              <div className="resource-card !min-h-0" key={title}>
                 <span className="resource-card__kind">{kind}</span>
-                <h3 className="group-hover:text-[#f05a28] transition-colors duration-200">{title}</h3>
-                <p>{description}</p>
-                <strong className="inline-flex items-center gap-1 group-hover:text-[#f05a28] transition-colors duration-200">
-                  Ask our team <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
-                </strong>
-              </a>
+                <h3>{title}</h3>
+                <p className="!mb-0">{description}</p>
+              </div>
             ))}
           </div>
         </div>
