@@ -33,7 +33,7 @@ export default function AboutUsPage() {
           </div>
 
           <div className="wrap max-w-7xl w-full relative z-10 pt-28 pb-20 sm:pb-24">
-            <span className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide mb-6 text-white shadow-xs">
+            <span className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide mb-6 text-white shadow-sm">
               Delivery · Clearance · Warehousing
             </span>
 
@@ -347,15 +347,15 @@ export default function AboutUsPage() {
                   </h2>
 
                   <div className="flex items-center gap-3 text-xs sm:text-sm font-bold text-[#0b2f3a] my-6 flex-wrap">
-                    <span className="bg-white border border-[#f2d3b6] px-4 py-2 rounded-full shadow-xs whitespace-nowrap">
+                    <span className="bg-white border border-[#f2d3b6] px-4 py-2 rounded-full shadow-sm whitespace-nowrap">
                       Pickup in India
                     </span>
                     <i className="w-8 sm:w-14 h-0.5 border-t-2 border-dashed border-[#f05a28]" />
-                    <span className="bg-white border border-[#f2d3b6] px-4 py-2 rounded-full shadow-xs whitespace-nowrap">
+                    <span className="bg-white border border-[#f2d3b6] px-4 py-2 rounded-full shadow-sm whitespace-nowrap">
                       CBSA clearance
                     </span>
                     <i className="w-8 sm:w-14 h-0.5 border-t-2 border-dashed border-[#f05a28]" />
-                    <span className="bg-white border border-[#f2d3b6] px-4 py-2 rounded-full shadow-xs whitespace-nowrap">
+                    <span className="bg-white border border-[#f2d3b6] px-4 py-2 rounded-full shadow-sm whitespace-nowrap">
                       Delivered in Canada
                     </span>
                   </div>
@@ -490,42 +490,41 @@ export default function AboutUsPage() {
               Where we operate
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0b2f3a] mb-12">
-              Two gateways, one network
+              Our Canadian gateway
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-              {/* Vancouver Gateway */}
-              <div className="bg-white border border-[#E3E7EC] rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+            {/* Vancouver Gateway */}
+            <div className="bg-white border border-[#E3E7EC] rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-6 relative min-h-[300px] sm:min-h-[360px]">
+                <Image
+                  src="/images/about/hero-building.webp"
+                  alt="DCW Vancouver facility building in Richmond, BC"
+                  fill
+                  className="object-cover object-[70%_center]"
+                  sizes="(max-width: 1024px) 100vw, 650px"
+                />
+              </div>
+
+              <div className="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-between">
                 <div>
-                  <div className="relative w-full h-[320px]">
-                    <Image
-                      src="/images/about/hero-building.webp"
-                      alt="DCW Vancouver facility building in Richmond, BC"
-                      fill
-                      className="object-cover object-[70%_center]"
-                      sizes="(max-width: 768px) 100vw, 650px"
-                    />
-                  </div>
-                  <div className="p-8">
-                    <span className="inline-block bg-[#0b2f3a] text-white font-extrabold text-xs px-3 py-1 rounded-md mb-3">
-                      YVR
-                    </span>
-                    <h3 className="text-2xl font-black text-[#0b2f3a] mb-3">
-                      Vancouver gateway, open for walk-ins
-                    </h3>
-                    <p className="text-[#51626a] text-base leading-relaxed mb-5">
-                      115-6086 Russ Baker Way, Richmond, BC V7B 1B4. Near the airport and bonded terminals.
-                    </p>
-                    <ul className="flex flex-wrap gap-2.5 text-xs sm:text-sm font-semibold text-[#0b2f3a]">
-                      <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Cross-docking</li>
-                      <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Palletization</li>
-                      <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Sorting</li>
-                      <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Receiving</li>
-                    </ul>
-                  </div>
+                  <span className="inline-block bg-[#0b2f3a] text-white font-extrabold text-xs px-3 py-1 rounded-md mb-4">
+                    YVR
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-black text-[#0b2f3a] mb-3">
+                    Vancouver gateway, open for walk-ins
+                  </h3>
+                  <p className="text-[#51626a] text-base leading-relaxed mb-6">
+                    115-6086 Russ Baker Way, Richmond, BC V7B 1B4. Near Vancouver International Airport and bonded terminals.
+                  </p>
+                  <ul className="flex flex-wrap gap-2.5 text-xs sm:text-sm font-semibold text-[#0b2f3a] mb-8">
+                    <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Cross-docking</li>
+                    <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Palletization</li>
+                    <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Sorting</li>
+                    <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Receiving</li>
+                  </ul>
                 </div>
 
-                <div className="p-8 pt-0">
+                <div>
                   <a
                     href="https://www.google.com/maps/search/?api=1&query=115-6086+Russ+Baker+Way+Richmond+BC+V7B+1B4"
                     target="_blank"
@@ -534,37 +533,6 @@ export default function AboutUsPage() {
                   >
                     <span>Get directions →</span>
                   </a>
-                </div>
-              </div>
-
-              {/* Toronto Hub */}
-              <div className="bg-white border border-[#E3E7EC] rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
-                <div>
-                  <div className="w-full h-[320px] bg-gradient-to-br from-[#0b2f3a] to-[#14434f] flex flex-col items-center justify-center text-center p-8 text-[#d5dcdb]">
-                    <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-[#ffd100] mb-4">
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                      </svg>
-                    </div>
-                    <span className="font-bold text-lg text-white">Toronto facility photo</span>
-                    <span className="text-sm text-[#d5dcdb] mt-1">(add when available)</span>
-                  </div>
-
-                  <div className="p-8">
-                    <span className="inline-block bg-[#0b2f3a] text-white font-extrabold text-xs px-3 py-1 rounded-md mb-3">
-                      YYZ
-                    </span>
-                    <h3 className="text-2xl font-black text-[#0b2f3a] mb-3">Toronto hub</h3>
-                    <p className="text-[#51626a] text-base leading-relaxed mb-5">
-                      Our operational hub in the Greater Toronto Area and the eastern distribution point of the DCW network.
-                    </p>
-                    <ul className="flex flex-wrap gap-2.5 text-xs sm:text-sm font-semibold text-[#0b2f3a]">
-                      <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Warehousing</li>
-                      <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Distribution</li>
-                      <li className="bg-[#F6F8FA] border border-[#E3E7EC] rounded-full px-4 py-1.5">Last-mile delivery</li>
-                    </ul>
-                  </div>
                 </div>
               </div>
             </div>
@@ -583,8 +551,8 @@ export default function AboutUsPage() {
               className="object-cover object-center"
               sizes="100vw"
             />
-            {/* Solid, deep teal backdrop with subtle gradient so text and buttons pop with zero washout */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0b2f3a] via-[#0b2f3a]/92 to-[#0b2f3a]/88" />
+            {/* Solid, deep teal backdrop with valid Tailwind v3 opacity stops */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b2f3a]/95 via-[#0b2f3a]/90 to-[#0b2f3a]/85" />
           </div>
 
           <div className="wrap max-w-4xl relative z-10">
