@@ -57,12 +57,12 @@ export default function Hero() {
                 <span>India ➔ Canada Shipping</span>
                 <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
-              <a
+              <Link
                 className="group inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-sm hover:shadow-md"
-                href="#contact"
+                href="/request-a-quote"
               >
                 <span>Request a quote</span>
-              </a>
+              </Link>
               <a
                 className="inline-flex items-center text-white/80 hover:text-white px-4 py-3.5 text-sm sm:text-base font-semibold hover:underline"
                 href="#services"

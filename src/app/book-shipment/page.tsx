@@ -692,12 +692,18 @@ export default function BookShipmentPage() {
                 <label className={lbl}>Phone *</label>
                 <input
                   type="tel"
+                  inputMode="numeric"
+                  pattern="[0-9]+"
+                  required
                   value={shipper.shipperPhone}
                   onChange={(e) =>
-                    setShipper({ ...shipper, shipperPhone: e.target.value })
+                    setShipper({
+                      ...shipper,
+                      shipperPhone: e.target.value.replace(/\D/g, ""),
+                    })
                   }
                   className={inp}
-                  placeholder="e.g. +91 98765 43210"
+                  placeholder="e.g. 9876543210"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -822,12 +828,18 @@ export default function BookShipmentPage() {
                 <label className={lbl}>Phone *</label>
                 <input
                   type="tel"
+                  inputMode="numeric"
+                  pattern="[0-9]+"
+                  required
                   value={receiver.receiverPhone}
                   onChange={(e) =>
-                    setReceiver({ ...receiver, receiverPhone: e.target.value })
+                    setReceiver({
+                      ...receiver,
+                      receiverPhone: e.target.value.replace(/\D/g, ""),
+                    })
                   }
                   className={inp}
-                  placeholder="e.g. +1 416 555 0199"
+                  placeholder="e.g. 4165550199"
                 />
               </div>
               <div className="sm:col-span-2">
