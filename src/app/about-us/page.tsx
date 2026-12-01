@@ -21,7 +21,7 @@ export default function AboutUsPage() {
         <section className="relative min-h-[560px] sm:min-h-[620px] flex items-end text-white overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image
-              src="/images/about/hero-building.webp"
+              src="/images/about/hero-building.jpg"
               alt="DCW Solutions facility at 6086 Russ Baker Way, Richmond, BC, near Vancouver International Airport"
               fill
               priority
@@ -97,7 +97,7 @@ export default function AboutUsPage() {
               <div className="lg:col-span-6 relative">
                 <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(11,47,58,0.16)]">
                   <Image
-                    src="/images/about/pallets-bags.webp"
+                    src="/images/about/pallets-bags.jpg"
                     alt="Palletized cartons and bagged courier consolidations in the DCW warehouse, Richmond"
                     width={800}
                     height={560}
@@ -194,7 +194,7 @@ export default function AboutUsPage() {
               {/* Full-width panoramic banner */}
               <figure className="relative overflow-hidden rounded-2xl group sm:col-span-2 lg:col-span-4 row-span-2 shadow-sm">
                 <Image
-                  src="/images/about/pallets.webp"
+                  src="/images/about/pallets.jpg"
                   alt="Rows of wrapped, palletized import shipments in the DCW warehouse"
                   fill
                   className="object-cover object-[center_30%] group-hover:scale-[1.02] transition-transform duration-500"
@@ -208,7 +208,7 @@ export default function AboutUsPage() {
               {/* Loading dock */}
               <figure className="relative overflow-hidden rounded-2xl group row-span-2 shadow-sm">
                 <Image
-                  src="/images/about/loading-dock.webp"
+                  src="/images/about/loading-dock.jpg"
                   alt="Shipments staged on the warehouse floor next to the open loading dock"
                   fill
                   className="object-cover object-[30%_center] group-hover:scale-[1.03] transition-transform duration-500"
@@ -222,7 +222,7 @@ export default function AboutUsPage() {
               {/* Ready to ship */}
               <figure className="relative overflow-hidden rounded-2xl group row-span-2 shadow-sm">
                 <Image
-                  src="/images/about/pallets-close.webp"
+                  src="/images/about/pallets-close.jpg"
                   alt="A wrapped pallet of cartons ready for dispatch"
                   fill
                   className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
@@ -236,7 +236,7 @@ export default function AboutUsPage() {
               {/* Dispatch */}
               <figure className="relative overflow-hidden rounded-2xl group row-span-2 shadow-sm">
                 <Image
-                  src="/images/about/truck-unit-115.webp"
+                  src="/images/about/truck-unit-115.jpg"
                   alt="DCW delivery truck at the Unit 115 dock door"
                   fill
                   className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
@@ -250,7 +250,7 @@ export default function AboutUsPage() {
               {/* Operations desk */}
               <figure className="relative overflow-hidden rounded-2xl group row-span-2 shadow-sm">
                 <Image
-                  src="/images/about/operations-desk.webp"
+                  src="/images/about/operations-desk.jpg"
                   alt="DCW team member processing shipments at the operations desk"
                   fill
                   className="object-cover object-[30%_center] group-hover:scale-[1.03] transition-transform duration-500"
@@ -377,7 +377,7 @@ export default function AboutUsPage() {
 
               <div className="lg:col-span-5 relative min-h-[340px] lg:min-h-full">
                 <Image
-                  src="/images/about/entrance.webp"
+                  src="/images/about/entrance.jpg"
                   alt="Entrance to DCW Solutions, Unit 115-6086 Russ Baker Way, Richmond"
                   fill
                   className="object-cover object-center"
@@ -497,7 +497,7 @@ export default function AboutUsPage() {
             <div className="bg-white border border-[#E3E7EC] rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-6 relative min-h-[300px] sm:min-h-[360px]">
                 <Image
-                  src="/images/about/hero-building.webp"
+                  src="/images/about/hero-building.jpg"
                   alt="DCW Vancouver facility building in Richmond, BC"
                   fill
                   className="object-cover object-[70%_center]"
@@ -545,7 +545,7 @@ export default function AboutUsPage() {
         <section className="relative text-white py-28 sm:py-36 overflow-hidden text-center">
           <div className="absolute inset-0 z-0">
             <Image
-              src="/images/about/pallets.webp"
+              src="/images/about/pallets.jpg"
               alt="DCW Logistics Pallet Storage"
               fill
               className="object-cover object-center"
