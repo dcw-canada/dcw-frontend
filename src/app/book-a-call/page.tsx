@@ -44,10 +44,10 @@ export default function BookCallPage() {
 
               <div className="mt-8 pt-6 border-t border-white/10">
                 <a
-                  href="tel:+16729683390"
+                  href="tel:+16046094168"
                   className="block text-center w-full bg-[#f05a28] hover:bg-[#c2410c] text-white py-3.5 rounded-xl font-bold text-base transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-md hover:shadow-orange-500/25"
                 >
-                  (672) 968-3390
+                  (604) 609-4168
                 </a>
                 <span className="block text-center text-[11px] text-[#d5dcdb]/70 mt-2">
                   Toll &amp; local standard rates apply
@@ -86,7 +86,7 @@ export default function BookCallPage() {
 
               <div className="mt-8 pt-6 border-t border-[#d5dcdb] flex flex-col sm:flex-row gap-3">
                 <a
-                  href="https://wa.me/16729683390"
+                  href="https://wa.me/16046094168"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 text-center bg-[#1f8a5b] hover:bg-[#166643] text-white py-3 rounded-xl font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-sm hover:shadow-md"

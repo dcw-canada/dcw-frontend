@@ -585,7 +585,7 @@ export default function BookShipmentPage() {
 
   return (
     <div className="min-h-screen bg-[#eef1f0] text-[#0b2f3a] font-[Archivo] flex flex-col antialiased">
-      <section className="relative bg-[#0b2f3a] overflow-hidden py-10 px-6">
+      <section className="relative bg-[#0b2f3a] overflow-hidden py-8 sm:py-10 px-4 sm:px-6">
         <div className="max-w-7xl w-full mx-auto flex flex-col relative z-10 gap-3">
           <div className="flex items-center gap-2 text-[12px] font-semibold text-white/50">
             <Link href="/" className="hover:text-white">
@@ -594,15 +594,15 @@ export default function BookShipmentPage() {
             <span className="text-white/30">/</span>
             <span className="text-white">Book Shipment</span>
           </div>
-          <h1 className="text-[36px] md:text-[44px] font-black text-white leading-tight">
+          <h1 className="text-2xl sm:text-[36px] md:text-[44px] font-black text-white leading-tight">
             Book a Shipment (India → Canada)
           </h1>
         </div>
       </section>
 
-      <main className="flex-grow max-w-5xl w-full mx-auto px-6 py-12">
+      <main className="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {step <= 4 && (
-          <div className="bg-white rounded-2xl p-6 mb-8 border border-[#d5dcdb] shadow-sm overflow-x-auto">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8 border border-[#d5dcdb] shadow-sm overflow-x-auto">
             <div className="flex items-center justify-between min-w-[500px]">
               {[
                 { num: 1, label: "Pickup (India)", icon: MapPin },

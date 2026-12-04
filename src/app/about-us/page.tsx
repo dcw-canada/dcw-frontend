@@ -18,7 +18,7 @@ export default function AboutUsPage() {
         {/* ============================================================== */}
         {/* 1. HERO SECTION                                                */}
         {/* ============================================================== */}
-        <section className="relative min-h-[560px] sm:min-h-[620px] flex items-end text-white overflow-hidden">
+        <section className="relative min-h-[480px] sm:min-h-[620px] flex items-end text-white overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image
               src="/images/about/hero-building.jpg"
@@ -32,29 +32,29 @@ export default function AboutUsPage() {
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b2f3a]/95 via-[#0b2f3a]/85 to-[#0b2f3a]/50" />
           </div>
 
-          <div className="wrap max-w-7xl w-full relative z-10 pt-28 pb-20 sm:pb-24">
-            <span className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide mb-6 text-white shadow-sm">
+          <div className="wrap max-w-7xl w-full relative z-10 pt-16 pb-16 sm:pt-28 sm:pb-24">
+            <span className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide mb-5 sm:mb-6 text-white shadow-sm">
               Delivery · Clearance · Warehousing
             </span>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight max-w-4xl">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight max-w-4xl">
               Connecting the world<br />to Canada.
             </h1>
 
-            <p className="text-lg sm:text-xl md:text-2xl text-[#e3eaf2] max-w-3xl mt-5 mb-8 leading-relaxed">
+            <p className="text-base sm:text-xl md:text-2xl text-[#e3eaf2] max-w-3xl mt-4 sm:mt-5 mb-7 sm:mb-8 leading-relaxed">
               DCW Solutions Inc. makes international courier and cargo imports simple: we receive your shipments, coordinate customs clearance, store them, and deliver them across Canada.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <Link
                 href="/request-a-quote"
-                className="inline-block bg-[#f05a28] hover:bg-[#d94817] text-white px-8 py-4 rounded-full font-bold text-base transition-all duration-200 shadow-[0_6px_20px_rgba(240,90,40,0.35)] hover:-translate-y-0.5"
+                className="inline-block text-center bg-[#f05a28] hover:bg-[#d94817] text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-sm sm:text-base transition-all duration-200 shadow-[0_6px_20px_rgba(240,90,40,0.35)] hover:-translate-y-0.5"
               >
                 Request a quote
               </Link>
               <Link
                 href="/book-a-call"
-                className="inline-block border-2 border-white/80 hover:bg-white/15 text-white px-8 py-4 rounded-full font-bold text-base transition-all duration-200 hover:-translate-y-0.5"
+                className="inline-block text-center border-2 border-white/80 hover:bg-white/15 text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5"
               >
                 Book a call
               </Link>
@@ -65,23 +65,23 @@ export default function AboutUsPage() {
         {/* ============================================================== */}
         {/* 2. STATS SECTION (Wide 4-column floating card)                  */}
         {/* ============================================================== */}
-        <section className="relative z-20 -mt-12 sm:-mt-14">
+        <section className="relative z-20 -mt-8 sm:-mt-14">
           <div className="wrap max-w-7xl">
-            <div className="grid grid-cols-2 lg:grid-cols-4 bg-white rounded-2xl shadow-[0_18px_50px_rgba(11,47,58,0.12)] border border-[#E3E7EC] overflow-hidden">
-              <div className="p-6 sm:p-8 border-r border-b lg:border-b-0 border-[#E3E7EC]">
-                <b className="block text-3xl sm:text-4xl md:text-5xl font-black text-[#0b2f3a] leading-tight">27k+</b>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white rounded-2xl shadow-[0_18px_50px_rgba(11,47,58,0.12)] border border-[#E3E7EC] overflow-hidden">
+              <div className="p-5 sm:p-8 border-b sm:border-r lg:border-b-0 border-[#E3E7EC]">
+                <b className="block text-2xl sm:text-4xl lg:text-5xl font-black text-[#0b2f3a] leading-tight">27k+</b>
                 <span className="text-[#51626a] text-sm sm:text-base mt-1 block">shipments coordinated in year one</span>
               </div>
-              <div className="p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#E3E7EC]">
-                <b className="block text-3xl sm:text-4xl md:text-5xl font-black text-[#0b2f3a] leading-tight">2</b>
+              <div className="p-5 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#E3E7EC]">
+                <b className="block text-2xl sm:text-4xl lg:text-5xl font-black text-[#0b2f3a] leading-tight">2</b>
                 <span className="text-[#51626a] text-sm sm:text-base mt-1 block">facilities: Vancouver (YVR) and Toronto (YYZ)</span>
               </div>
-              <div className="p-6 sm:p-8 border-r border-[#E3E7EC]">
-                <b className="block text-3xl sm:text-4xl md:text-5xl font-black text-[#0b2f3a] leading-tight">Coast to coast</b>
+              <div className="p-5 sm:p-8 border-b sm:border-b-0 sm:border-r border-[#E3E7EC]">
+                <b className="block text-2xl sm:text-4xl lg:text-5xl font-black text-[#0b2f3a] leading-tight">Coast to coast</b>
                 <span className="text-[#51626a] text-sm sm:text-base mt-1 block">delivery across Canada with UPS</span>
               </div>
-              <div className="p-6 sm:p-8">
-                <b className="block text-3xl sm:text-4xl md:text-5xl font-black text-[#0b2f3a] leading-tight">1</b>
+              <div className="p-5 sm:p-8">
+                <b className="block text-2xl sm:text-4xl lg:text-5xl font-black text-[#0b2f3a] leading-tight">1</b>
                 <span className="text-[#51626a] text-sm sm:text-base mt-1 block">point of contact from arrival to doorstep</span>
               </div>
             </div>
@@ -104,7 +104,7 @@ export default function AboutUsPage() {
                     className="w-full h-auto object-cover"
                   />
                 </div>
-                <div className="absolute -left-3 sm:-left-4 bottom-6 sm:bottom-8 bg-[#f05a28] text-white px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-[0_10px_30px_rgba(240,90,40,0.4)]">
+                <div className="absolute left-3 sm:-left-4 bottom-3 sm:bottom-8 bg-[#f05a28] text-white px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl font-bold text-xs sm:text-base shadow-[0_10px_30px_rgba(240,90,40,0.4)]">
                   Richmond, BC · next to YVR
                 </div>
               </div>
@@ -190,9 +190,9 @@ export default function AboutUsPage() {
               Our Richmond gateway sits minutes from Vancouver International Airport and its bonded terminals. Here&apos;s where your shipments are received, sorted and sent on.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[250px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 auto-rows-[220px] sm:auto-rows-[250px]">
               {/* Full-width panoramic banner */}
-              <figure className="relative overflow-hidden rounded-2xl group sm:col-span-2 lg:col-span-4 row-span-2 shadow-sm">
+              <figure className="relative overflow-hidden rounded-2xl group sm:col-span-2 lg:col-span-4 sm:row-span-2 shadow-sm">
                 <Image
                   src="/images/about/pallets.jpg"
                   alt="Rows of wrapped, palletized import shipments in the DCW warehouse"
@@ -200,13 +200,13 @@ export default function AboutUsPage() {
                   className="object-cover object-[center_30%] group-hover:scale-[1.02] transition-transform duration-500"
                   sizes="(max-width: 1400px) 100vw, 1400px"
                 />
-                <figcaption className="absolute left-5 bottom-5 bg-[#0b2f3a]/90 text-white text-sm font-semibold px-4 py-2 rounded-full backdrop-blur-md shadow-md">
+                <figcaption className="absolute left-4 sm:left-5 bottom-4 sm:bottom-5 bg-[#0b2f3a]/90 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full backdrop-blur-md shadow-md">
                   Receiving &amp; palletization
                 </figcaption>
               </figure>
 
               {/* Loading dock */}
-              <figure className="relative overflow-hidden rounded-2xl group row-span-2 shadow-sm">
+              <figure className="relative overflow-hidden rounded-2xl group sm:row-span-2 shadow-sm">
                 <Image
                   src="/images/about/loading-dock.jpg"
                   alt="Shipments staged on the warehouse floor next to the open loading dock"
@@ -220,7 +220,7 @@ export default function AboutUsPage() {
               </figure>
 
               {/* Ready to ship */}
-              <figure className="relative overflow-hidden rounded-2xl group row-span-2 shadow-sm">
+              <figure className="relative overflow-hidden rounded-2xl group sm:row-span-2 shadow-sm">
                 <Image
                   src="/images/about/pallets-close.jpg"
                   alt="A wrapped pallet of cartons ready for dispatch"
@@ -234,7 +234,7 @@ export default function AboutUsPage() {
               </figure>
 
               {/* Dispatch */}
-              <figure className="relative overflow-hidden rounded-2xl group row-span-2 shadow-sm">
+              <figure className="relative overflow-hidden rounded-2xl group sm:row-span-2 shadow-sm">
                 <Image
                   src="/images/about/truck-unit-115.jpg"
                   alt="DCW delivery truck at the Unit 115 dock door"
@@ -248,7 +248,7 @@ export default function AboutUsPage() {
               </figure>
 
               {/* Operations desk */}
-              <figure className="relative overflow-hidden rounded-2xl group row-span-2 shadow-sm">
+              <figure className="relative overflow-hidden rounded-2xl group sm:row-span-2 shadow-sm">
                 <Image
                   src="/images/about/operations-desk.jpg"
                   alt="DCW team member processing shipments at the operations desk"
@@ -337,25 +337,25 @@ export default function AboutUsPage() {
         <section className="py-20 sm:py-28">
           <div className="wrap max-w-7xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-[#FDF1E6] border border-[#f2d3b6] shadow-sm">
-              <div className="lg:col-span-7 p-8 sm:p-14 flex flex-col justify-between">
+              <div className="lg:col-span-7 p-6 sm:p-14 flex flex-col justify-between">
                 <div>
                   <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#f05a28] mb-2">
                     Featured lane
                   </span>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0b2f3a] mb-5 leading-tight">
+                  <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0b2f3a] mb-5 leading-tight">
                     India ➔ Canada, door to door
                   </h2>
 
-                  <div className="flex items-center gap-3 text-xs sm:text-sm font-bold text-[#0b2f3a] my-6 flex-wrap">
-                    <span className="bg-white border border-[#f2d3b6] px-4 py-2 rounded-full shadow-sm whitespace-nowrap">
+                  <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold text-[#0b2f3a] my-5 sm:my-6 flex-wrap">
+                    <span className="bg-white border border-[#f2d3b6] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm whitespace-nowrap">
                       Pickup in India
                     </span>
-                    <i className="w-8 sm:w-14 h-0.5 border-t-2 border-dashed border-[#f05a28]" />
-                    <span className="bg-white border border-[#f2d3b6] px-4 py-2 rounded-full shadow-sm whitespace-nowrap">
+                    <i className="hidden sm:inline-block w-8 sm:w-14 h-0.5 border-t-2 border-dashed border-[#f05a28]" />
+                    <span className="bg-white border border-[#f2d3b6] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm whitespace-nowrap">
                       CBSA clearance
                     </span>
-                    <i className="w-8 sm:w-14 h-0.5 border-t-2 border-dashed border-[#f05a28]" />
-                    <span className="bg-white border border-[#f2d3b6] px-4 py-2 rounded-full shadow-sm whitespace-nowrap">
+                    <i className="hidden sm:inline-block w-8 sm:w-14 h-0.5 border-t-2 border-dashed border-[#f05a28]" />
+                    <span className="bg-white border border-[#f2d3b6] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm whitespace-nowrap">
                       Delivered in Canada
                     </span>
                   </div>

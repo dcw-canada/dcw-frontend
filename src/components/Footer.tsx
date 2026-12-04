@@ -205,7 +205,7 @@ export default function Footer() {
 
                 {/* WhatsApp */}
                 <a
-                  href="https://wa.me/16729683390"
+                  href="https://wa.me/16046094168"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
@@ -261,6 +261,11 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
+                    <Link href="/make-payment" className="hover:text-white transition-colors">
+                      Make payment
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/book-a-call" className="hover:text-white transition-colors">
                       Contact us
                     </Link>
@@ -285,9 +290,6 @@ export default function Footer() {
                       className="text-white font-bold hover:text-[#ffd100] transition-colors inline-flex items-center gap-1.5"
                     >
                       <span>India ➔ Canada</span>
-                      <span className="text-[9px] font-black uppercase bg-[#f05a28] text-white px-1.5 py-0.5 rounded">
-                        Active
-                      </span>
                     </Link>
                   </li>
                   <li>
@@ -353,7 +355,7 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
-                      href="/terms-and-conditions"
+                      href="/refund-cancellation-policy"
                       className="hover:text-white transition-colors"
                     >
                       Refund &amp; Cancellation
@@ -361,26 +363,10 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
-                      href="/terms-and-conditions"
+                      href="/shipping-policy"
                       className="hover:text-white transition-colors"
                     >
                       Shipping Policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/terms-and-conditions"
-                      className="hover:text-white transition-colors"
-                    >
-                      Mandatory Policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/admin"
-                      className="text-white/60 hover:text-white transition-colors"
-                    >
-                      Admin Portal
                     </Link>
                   </li>
                 </ul>
@@ -403,10 +389,10 @@ export default function Footer() {
               <div className="flex items-start gap-2.5">
                 <Phone size={15} className="text-[#ffd100] shrink-0 mt-0.5" />
                 <a
-                  href="tel:+16729683390"
+                  href="tel:+16046094168"
                   className="hover:text-white font-medium transition-colors"
                 >
-                  (672) 968-3390
+                  (604) 609-4168
                 </a>
               </div>
 

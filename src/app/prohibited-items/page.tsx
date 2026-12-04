@@ -115,7 +115,7 @@ export default function ProhibitedItemsPage() {
                 </p>
               </div>
 
-              <div className="shrink-0 bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15 max-w-sm">
+              <div className="w-full lg:max-w-sm shrink-0 bg-white/10 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-white/15">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-9 h-9 rounded-lg bg-[#ffd100] text-[#0b2f3a] flex items-center justify-center font-black text-base">
                     !
@@ -134,8 +134,8 @@ export default function ProhibitedItemsPage() {
         <section className="py-14 sm:py-20">
           <div className="wrap max-w-7xl">
             {/* Regulatory overview banner */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#d5dcdb] shadow-sm mb-12">
-              <div className="flex items-start gap-5">
+            <div className="bg-white rounded-2xl p-5 sm:p-8 border border-[#d5dcdb] shadow-sm mb-10 sm:mb-12">
+              <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#f05a28]/10 text-[#f05a28] flex items-center justify-center shrink-0 mt-0.5">
                   <FileText size={26} />
                 </div>

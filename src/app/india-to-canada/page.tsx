@@ -145,7 +145,7 @@ const I2C_FAQS = [
   },
   {
     q: "How do I book?",
-    a: "Send the enquiry form on this page, message us on WhatsApp at (672) 968-3390, call us, or email info@dcwsolution.ca. We reply with a written quote and the next steps.",
+    a: "Send the enquiry form on this page, message us on WhatsApp at (604) 609-4168, call us, or email info@dcwsolution.ca. We reply with a written quote and the next steps.",
   },
 ];
 
@@ -179,17 +179,17 @@ const STAGES = [
 ];
 
 const WA_I2C =
-  "https://wa.me/16729683390?text=" +
+  "https://wa.me/16046094168?text=" +
   encodeURIComponent("Hi DCW, I'd like help shipping from India to Canada.");
 
 const WA_COMMERCIAL =
-  "https://wa.me/16729683390?text=" +
+  "https://wa.me/16046094168?text=" +
   encodeURIComponent(
     "Hi DCW, I would like to inquire about commercial and e-commerce shipping from India to Canada."
   );
 
 const WA_CARGO =
-  "https://wa.me/16729683390?text=" +
+  "https://wa.me/16046094168?text=" +
   encodeURIComponent(
     "Hi DCW, I would like to inquire about larger cargo and pallet shipments from India to Canada."
   );
@@ -309,7 +309,7 @@ Approx Weight: ${weightKg} KG`;
       console.error(err);
       toast.error(
         err?.response?.data?.error ||
-          "Could not submit quote. Please message us on WhatsApp or call (672) 968-3390."
+          "Could not submit quote. Please message us on WhatsApp or call (604) 609-4168."
       );
     } finally {
       setLoading(false);
@@ -416,7 +416,7 @@ Approx Weight: ${weightKg} KG`;
             <div className="bg-white text-[#0b2f3a] rounded-3xl border border-[#d5dcdb] p-6 sm:p-8 shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0b2f3a] via-[#f05a28] to-[#0b2f3a]" />
 
-              <div className="flex items-start justify-between gap-3 mb-6 mt-1">
+              <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 mb-6 mt-1">
                 <div>
                   <span className="font-mono text-xl sm:text-2xl font-black text-[#0b2f3a] tracking-wider block">
                     DCW-IN 30418
@@ -460,7 +460,7 @@ Approx Weight: ${weightKg} KG`;
                 })}
               </ol>
 
-              <div className="mt-6 pt-4 border-t border-dashed border-[#d5dcdb] flex items-center justify-between text-xs text-[#51626a]">
+              <div className="mt-6 pt-4 border-t border-dashed border-[#d5dcdb] flex flex-wrap items-center justify-between gap-2 text-xs text-[#51626a]">
                 <span>Door-to-door corridor</span>
                 <span className="font-bold text-[#0b2f3a]">
                   Vancouver (YVR) &amp; Toronto (YYZ)
@@ -741,7 +741,7 @@ Approx Weight: ${weightKg} KG`;
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#d5dcdb] shadow-sm">
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-12 border border-[#d5dcdb] shadow-sm">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Form */}
               <form
@@ -840,8 +840,8 @@ Approx Weight: ${weightKg} KG`;
                 )}
 
                 {calcResult && (
-                  <div className="bg-white rounded-2xl border-2 border-[#f05a28] p-6 sm:p-8 shadow-lg space-y-6">
-                    <div className="flex items-center justify-between border-b border-[#d5dcdb] pb-4">
+                  <div className="bg-white rounded-2xl border-2 border-[#f05a28] p-5 sm:p-8 shadow-lg space-y-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d5dcdb] pb-4">
                       <div className="flex items-center gap-2 text-[#1f8a5b]">
                         <CheckCircle2 size={18} />
                         <span className="font-bold text-sm text-[#0b2f3a]">
@@ -1247,7 +1247,7 @@ Approx Weight: ${weightKg} KG`;
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white rounded-3xl p-8 sm:p-10 border border-[#d5dcdb] shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-[#d5dcdb] shadow-sm">
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <MapPin size={18} className="text-[#f05a28]" />
@@ -1590,19 +1590,19 @@ Approx Weight: ${weightKg} KG`;
                 </a>
 
                 <div className="space-y-2 pt-2 text-sm text-[#51626a] bg-[#eef1f0]/50 p-4 rounded-xl border border-[#d5dcdb]/70">
-                  <p className="flex items-center justify-between">
+                  <p className="flex flex-wrap items-center justify-between gap-1">
                     <span className="font-bold text-[#0b2f3a]">Phone:</span>{" "}
-                    <a href="tel:+16729683390" className="hover:underline font-semibold text-[#0b2f3a]">
-                      (672) 968-3390
+                    <a href="tel:+16046094168" className="hover:underline font-semibold text-[#0b2f3a]">
+                      (604) 609-4168
                     </a>
                   </p>
-                  <p className="flex items-center justify-between">
+                  <p className="flex flex-wrap items-center justify-between gap-1">
                     <span className="font-bold text-[#0b2f3a]">Email:</span>{" "}
-                    <a href="mailto:info@dcwsolution.ca" className="hover:underline font-semibold text-[#0b2f3a]">
+                    <a href="mailto:info@dcwsolution.ca" className="hover:underline font-semibold text-[#0b2f3a] break-all">
                       info@dcwsolution.ca
                     </a>
                   </p>
-                  <p className="text-xs text-[#51626a] pt-1 border-t border-[#d5dcdb]/60 flex items-center justify-between">
+                  <p className="text-xs text-[#51626a] pt-1 border-t border-[#d5dcdb]/60 flex flex-wrap items-center justify-between gap-1">
                     <span>Working hours:</span>
                     <span className="font-medium">Mon–Fri, 9 am – 5 pm PT</span>
                   </p>
@@ -1704,8 +1704,8 @@ Approx Weight: ${weightKg} KG`;
             </h2>
             <p className="text-xs sm:text-sm text-white/90">
               Prefer to talk? Call{" "}
-              <a href="tel:+16729683390" className="underline font-bold">
-                (672) 968-3390
+              <a href="tel:+16046094168" className="underline font-bold">
+                (604) 609-4168
               </a>{" "}
               or email{" "}
               <a href="mailto:info@dcwsolution.ca" className="underline font-bold">

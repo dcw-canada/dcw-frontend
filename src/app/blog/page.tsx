@@ -72,14 +72,14 @@ export default function BlogPage(): React.ReactElement {
 
       <main className="flex-1 pb-20">
         {/* HERO SECTION */}
-        <section className="bg-gradient-to-b from-[#eef1f0] via-[#f8fafc] to-[#f8fafc] pt-14 pb-10 border-b border-[#d5dcdb]/60">
-          <div className="max-w-6xl mx-auto px-6">
+        <section className="bg-gradient-to-b from-[#eef1f0] via-[#f8fafc] to-[#f8fafc] pt-10 sm:pt-14 pb-8 sm:pb-10 border-b border-[#d5dcdb]/60">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="flex items-center gap-2 mb-4 text-xs font-black uppercase tracking-widest text-[#f05a28]">
               <span className="w-2.5 h-2.5 rounded-full bg-[#f05a28] animate-pulse"></span>
               <span>DCW Knowledge Hub &amp; Guides</span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#0b2f3a] tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#0b2f3a] tracking-tight leading-tight">
               Logistics Insights, Customs &amp;{" "}
               <span className="text-[#f05a28]">Shipping Guides</span>
             </h1>
@@ -111,7 +111,7 @@ export default function BlogPage(): React.ReactElement {
           </div>
         </section>
 
-        <div className="max-w-6xl mx-auto px-6 mt-10 space-y-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-8 sm:mt-10 space-y-10 sm:space-y-14">
           {/* FEATURED POST HERO CARD */}
           {filter === "all" && featuredPost && (
             <div className="bg-white rounded-3xl border border-[#d5dcdb] p-6 md:p-10 shadow-sm hover:shadow-xl transition-all duration-300 group">
@@ -292,7 +292,7 @@ export default function BlogPage(): React.ReactElement {
           </section>
 
           {/* NEWSLETTER SUBSCRIBE SECTION */}
-          <section className="bg-gradient-to-br from-[#0b2f3a] via-[#0e3b48] to-[#08242c] text-white rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+          <section className="bg-gradient-to-br from-[#0b2f3a] via-[#0e3b48] to-[#08242c] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 shadow-xl relative overflow-hidden">
             <div className="max-w-2xl relative z-10 space-y-4">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#ffd100]/20 text-[#ffd100] border border-[#ffd100]/30">
                 <Mail size={13} /> DCW Courier Dispatch

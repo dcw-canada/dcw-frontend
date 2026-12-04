@@ -122,10 +122,10 @@ export default function TrackShipmentPage() {
         </section>
 
         {/* Content Body */}
-        <section className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 space-y-16">
+        <section className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 space-y-10 sm:space-y-16">
           {/* Tracking Result Card (Interactive) */}
           {searched ? (
-            <div className="bg-white rounded-3xl border border-[#d5dcdb] p-8 sm:p-10 shadow-xl transition-all">
+            <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#d5dcdb] p-5 sm:p-10 shadow-xl transition-all">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#d5dcdb]">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-[#1f8a5b]/10 text-[#1f8a5b] flex items-center justify-center font-bold">
@@ -163,11 +163,11 @@ export default function TrackShipmentPage() {
                       <span>Email Dispatch for Tracking Link</span>
                     </a>
                     <a
-                      href="tel:+16729683390"
+                      href="tel:+16046094168"
                       className="group inline-flex items-center gap-2 bg-[#0b2f3a] hover:bg-[#14434f] text-white text-xs font-bold px-5 py-3 rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-md"
                     >
                       <Phone size={15} />
-                      <span>Direct Dispatch: (672) 968-3390</span>
+                      <span>Direct Dispatch: (604) 609-4168</span>
                     </a>
                   </div>
                 </div>

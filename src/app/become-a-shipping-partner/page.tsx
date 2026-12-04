@@ -211,7 +211,7 @@ export default function ShippingPartnerPage() {
         </section>
 
         {/* Content Body */}
-        <section className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 space-y-16">
+        <section className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 space-y-12 sm:space-y-16">
           {/* 4 Pillars Grid */}
           <div>
             <div className="text-center max-w-2xl mx-auto mb-10">
@@ -258,7 +258,7 @@ export default function ShippingPartnerPage() {
           </div>
 
           {/* Who Partners with DCW */}
-          <div className="bg-[#0b2f3a] text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
+          <div className="bg-[#0b2f3a] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-12 shadow-xl relative overflow-hidden">
             <div className="relative z-10 w-full">
               <span className="text-xs font-bold uppercase tracking-widest text-[#ffd100]">
                 Target Collaborations

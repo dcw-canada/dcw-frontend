@@ -103,7 +103,7 @@ export default function TermsAndConditionsPage() {
               <div className="mt-4 p-5 bg-[#eef1f0] rounded-xl border border-[#d5dcdb] text-sm space-y-1">
                 <div className="font-bold text-[#0b2f3a]">DCW Solutions Inc.</div>
                 <div>Legal &amp; Compliance Dept: <a href="mailto:info@dcwsolution.ca" className="text-[#f05a28] font-semibold hover:underline">info@dcwsolution.ca</a></div>
-                <div>Phone: <a href="tel:+16729683390" className="text-[#0b2f3a] font-semibold hover:underline">(672) 968-3390</a></div>
+                <div>Phone: <a href="tel:+16046094168" className="text-[#0b2f3a] font-semibold hover:underline">(604) 609-4168</a></div>
                 <div>Vancouver, BC, Canada</div>
               </div>
             </section>
