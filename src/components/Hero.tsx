@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <>
       <section
-        className="relative overflow-hidden py-24 sm:py-32 bg-cover bg-no-repeat"
+        className="relative overflow-hidden py-14 sm:py-24 lg:py-32 bg-cover bg-no-repeat"
         style={{
           backgroundImage: "url('/images/banner-website@2x.png')",
           backgroundPosition: "center right",
@@ -13,10 +13,10 @@ export default function Hero() {
       >
         {/* Blackish dim overlay */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none bg-[#0b2f3a]/75 sm:bg-transparent"
           style={{
             background:
-              "linear-gradient(90deg, rgba(11, 47, 58, 0.92) 0%, rgba(11, 47, 58, 0.82) 45%, rgba(0, 0, 0, 0.55) 75%, rgba(0, 0, 0, 0.25) 100%)",
+              "linear-gradient(90deg, rgba(11, 47, 58, 0.94) 0%, rgba(11, 47, 58, 0.85) 55%, rgba(0, 0, 0, 0.55) 85%, rgba(0, 0, 0, 0.35) 100%)",
           }}
           aria-hidden="true"
         />
@@ -37,11 +37,11 @@ export default function Hero() {
               </Link>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black text-white leading-[1.15] mb-5 drop-shadow-sm reveal delay-100">
-              Your Trusted Canadian <br /> Logistics Partner
+            <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black text-white leading-[1.15] mb-4 sm:mb-5 drop-shadow-sm reveal delay-100">
+              Your Trusted Canadian <br className="hidden sm:inline" /> Logistics Partner
             </h1>
 
-            <p className="text-[#d5dcdb] text-base sm:text-lg tracking-wide leading-loose mt-8 mb-8 max-w-3xl reveal delay-200">
+            <p className="text-[#d5dcdb] text-sm sm:text-lg tracking-wide leading-relaxed sm:leading-loose mt-4 sm:mt-8 mb-6 sm:mb-8 max-w-3xl reveal delay-200">
               DCW Solutions Inc. specializes in international courier imports,
               supporting shipping partners and businesses from arrival through
               final delivery. We coordinate customs clearance through a
@@ -49,29 +49,29 @@ export default function Hero() {
               deliver Canada-wide through our trusted delivery partners.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 mt-10 mb-7 reveal delay-300">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mt-6 sm:mt-10 mb-5 sm:mb-7 reveal delay-300">
               <Link
-                className="group inline-flex items-center gap-2 bg-[#f05a28] hover:bg-[#c2410c] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 shadow-lg hover:shadow-orange-500/30 hover:-translate-y-0.5 active:translate-y-0"
+                className="group inline-flex items-center justify-center gap-2 bg-[#f05a28] hover:bg-[#c2410c] text-white px-6 sm:px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 shadow-lg hover:shadow-orange-500/30 hover:-translate-y-0.5 active:translate-y-0"
                 href="/india-to-canada"
               >
                 <span>India ➔ Canada Shipping</span>
                 <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
-                className="group inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-sm hover:shadow-md"
+                className="group inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-sm hover:shadow-md"
                 href="/request-a-quote"
               >
                 <span>Request a quote</span>
               </Link>
               <a
-                className="inline-flex items-center text-white/80 hover:text-white px-4 py-3.5 text-sm sm:text-base font-semibold hover:underline"
+                className="inline-flex items-center justify-center text-white/80 hover:text-white px-4 py-2.5 sm:py-3.5 text-sm sm:text-base font-semibold hover:underline"
                 href="#services"
               >
                 Explore services
               </a>
             </div>
 
-            <div className="inline-flex mt-10 items-center gap-2.5 bg-black/30 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/10 text-white text-xs sm:text-sm transition-all duration-300 hover:bg-black/45 reveal delay-400">
+            <div className="inline-flex mt-4 sm:mt-10 items-start sm:items-center gap-2.5 bg-black/30 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-white/10 text-white text-xs sm:text-sm transition-all duration-300 hover:bg-black/45 reveal delay-400">
               <ShieldCheck size={18} className="text-[#ffd100] shrink-0" />
               <span className="text-[#eef1f0]">
                 Competitive rates backed by dependable service, direct tracking,

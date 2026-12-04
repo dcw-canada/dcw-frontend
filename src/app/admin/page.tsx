@@ -26,11 +26,13 @@ import {
   FileSpreadsheet,
   Package,
   Receipt,
+  Menu,
 } from "lucide-react";
 
 export default function AdminPage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>("dashboard");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -45,33 +47,44 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#eef1f0] text-[#0b2f3a] font-sans antialiased overflow-hidden">
+    <div className="flex min-h-screen bg-[#eef1f0] text-[#0b2f3a] font-sans antialiased overflow-x-hidden">
       <AdminSidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         onLogout={handleLogout}
+        mobileOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
       />
 
-      <div className="flex-1 flex flex-col h-screen overflow-hidden">
-        <header className="h-20 bg-white border-b border-[#d5dcdb] px-8 flex items-center justify-between shrink-0 shadow-sm z-10">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-black uppercase tracking-widest text-[#f05a28] bg-[#f05a28]/10 px-2.5 py-1 rounded-md">
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen lg:h-screen lg:overflow-hidden">
+        <header className="min-h-[64px] sm:h-20 bg-white border-b border-[#d5dcdb] px-4 sm:px-8 py-3 flex items-center justify-between gap-3 shrink-0 shadow-sm z-10">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open admin menu"
+              className="lg:hidden p-2 rounded-lg border border-[#d5dcdb] text-[#0b2f3a] hover:bg-[#eef1f0] shrink-0"
+            >
+              <Menu size={18} />
+            </button>
+            <span className="hidden sm:inline-block text-xs font-black uppercase tracking-widest text-[#f05a28] bg-[#f05a28]/10 px-2.5 py-1 rounded-md shrink-0">
               DCW System
             </span>
-            <h1 className="text-xl font-black text-[#0b2f3a] tracking-tight capitalize">
+            <h1 className="text-lg sm:text-xl font-black text-[#0b2f3a] tracking-tight capitalize truncate">
               {activeTab}
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#1f8a5b]/10 text-[#1f8a5b] border border-[#1f8a5b]/20">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#1f8a5b]/10 text-[#1f8a5b] border border-[#1f8a5b]/20">
               <span className="w-2 h-2 rounded-full bg-[#1f8a5b] animate-pulse"></span>
-              Admin Session Active
+              <span className="hidden sm:inline">Admin Session Active</span>
+              <span className="sm:hidden">Active</span>
             </span>
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-8">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-8">
           <div className="max-w-7xl mx-auto">
             {/* DASHBOARD */}
             {activeTab === "dashboard" && (
@@ -81,8 +94,8 @@ export default function AdminPage() {
             {/* SERVICES */}
             {activeTab === "services" && (
               <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
-                  <div className="flex items-center justify-between pb-6 border-b border-[#d5dcdb]">
+                <div className="bg-white p-5 sm:p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#d5dcdb]">
                     <div className="flex items-center gap-3">
                       <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
                         <Boxes size={24} />
@@ -123,7 +136,7 @@ export default function AdminPage() {
             {/* FORMS – Contact Inquiries */}
             {activeTab === "forms" && (
               <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
+                <div className="bg-white p-4 sm:p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
                   <div className="flex items-center justify-between pb-6 border-b border-[#d5dcdb] mb-6">
                     <div className="flex items-center gap-3">
                       <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
@@ -149,7 +162,7 @@ export default function AdminPage() {
             {/* QUOTES */}
             {activeTab === "quotes" && (
               <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
+                <div className="bg-white p-4 sm:p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
                   <div className="flex items-center gap-3 pb-6 border-b border-[#d5dcdb] mb-6">
                     <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
                       <FileText size={24} />
@@ -171,7 +184,7 @@ export default function AdminPage() {
             {/* BOOKINGS */}
             {activeTab === "bookings" && (
               <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
+                <div className="bg-white p-4 sm:p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
                   <div className="flex items-center gap-3 pb-6 border-b border-[#d5dcdb] mb-6">
                     <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
                       <Package size={24} />
@@ -194,7 +207,7 @@ export default function AdminPage() {
             {/* INVOICES */}
             {activeTab === "invoices" && (
               <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
+                <div className="bg-white p-4 sm:p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
                   <div className="flex items-center gap-3 pb-6 border-b border-[#d5dcdb] mb-6">
                     <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
                       <Receipt size={24} />
@@ -216,7 +229,7 @@ export default function AdminPage() {
             {/* PARTNERS */}
             {activeTab === "partners" && (
               <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
+                <div className="bg-white p-4 sm:p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
                   <div className="flex items-center gap-3 pb-6 border-b border-[#d5dcdb] mb-6">
                     <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
                       <Handshake size={24} />
@@ -239,8 +252,8 @@ export default function AdminPage() {
             {/* OFFERS */}
             {activeTab === "offers" && (
               <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
-                  <div className="flex items-center justify-between pb-6 border-b border-[#d5dcdb]">
+                <div className="bg-white p-5 sm:p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#d5dcdb]">
                     <div className="flex items-center gap-3">
                       <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
                         <Tag size={24} />
@@ -282,7 +295,7 @@ export default function AdminPage() {
             {/* RATE SHEET */}
             {activeTab === "rates" && (
               <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
+                <div className="bg-white p-4 sm:p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
                   <div className="flex items-center gap-3 pb-6 border-b border-[#d5dcdb] mb-6">
                     <div className="p-3 bg-[#0b2f3a] text-white rounded-xl shadow-sm">
                       <FileSpreadsheet size={24} />
@@ -305,7 +318,7 @@ export default function AdminPage() {
             {/* BLOGS */}
             {activeTab === "blogs" && (
               <div className="space-y-6">
-                <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
+                <div className="bg-white p-4 sm:p-8 rounded-2xl border border-[#d5dcdb] shadow-sm">
                   <BlogManager />
                 </div>
               </div>

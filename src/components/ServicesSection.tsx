@@ -152,7 +152,7 @@ export default function ServicesSection() {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 xl:gap-10 pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 xl:gap-10 pt-2">
             {services.map((service, index) => {
               const Icon = service.icon;
               const isIndiaLane = Boolean(service.highlight);
@@ -171,7 +171,7 @@ export default function ServicesSection() {
                 >
                   <div>
                     {/* Card Image Banner */}
-                    <div className="relative w-full h-56 sm:h-60 overflow-hidden bg-slate-100">
+                    <div className="relative w-full h-48 sm:h-56 lg:h-60 overflow-hidden bg-slate-100">
                       <Image
                         src={service.image}
                         alt={service.name}
@@ -189,7 +189,7 @@ export default function ServicesSection() {
                       )}
                     </div>
 
-                    <div className="p-7 pb-3">
+                    <div className="p-5 sm:p-7 pb-3">
                       <div className="flex items-center gap-3 mb-4">
                         <div
                           className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
@@ -219,7 +219,7 @@ export default function ServicesSection() {
                     </div>
                   </div>
 
-                  <div className="px-7 pb-7">
+                  <div className="px-5 pb-5 sm:px-7 sm:pb-7">
                     <div className="flex flex-wrap gap-2 pt-4 border-t border-dashed border-current/15">
                       {service.tags.map((tag) => (
                         <span

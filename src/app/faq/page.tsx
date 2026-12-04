@@ -36,7 +36,7 @@ export default function FAQPage() {
     },
     {
       q: "How can I request a formal shipping quote or consultation?",
-      a: "You can request a quote online using our dedicated quote request form, estimate import tariffs using our interactive Cost Estimator, or book a consultation call directly with our operations dispatch team at (672) 968-3390.",
+      a: "You can request a quote online using our dedicated quote request form, estimate import tariffs using our interactive Cost Estimator, or book a consultation call directly with our operations dispatch team at (604) 609-4168.",
     },
   ];
 

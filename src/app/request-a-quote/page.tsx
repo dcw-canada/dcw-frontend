@@ -556,7 +556,7 @@ export default function RequestQuotePage() {
               {status === "error" && (
                 <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-600 text-sm font-bold text-center">
                   Could not submit your request. Please try again or call our
-                  operations desk directly at (672) 968-3390.
+                  operations desk directly at (604) 609-4168.
                 </div>
               )}
             </form>
@@ -578,10 +578,10 @@ export default function RequestQuotePage() {
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <a
-                href="tel:+16729683390"
+                href="tel:+16046094168"
                 className="bg-[#f05a28] hover:bg-[#c2410c] text-white px-6 py-3 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2"
               >
-                <Phone size={15} /> Call (672) 968-3390
+                <Phone size={15} /> Call (604) 609-4168
               </a>
               <Link
                 href="/book-a-call"

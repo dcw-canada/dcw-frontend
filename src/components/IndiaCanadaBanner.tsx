@@ -21,7 +21,7 @@ export default function IndiaCanadaBanner({
 }: IndiaCanadaBannerProps) {
   return (
     <section className="wrap my-8 sm:my-12">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b2f3a] via-[#14434f] to-[#071f26] text-white p-8 sm:p-12 lg:p-16 shadow-2xl border border-white/10">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0b2f3a] via-[#14434f] to-[#071f26] text-white p-5 sm:p-10 lg:p-16 shadow-2xl border border-white/10">
         <div
           className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#f05a28]/15 blur-3xl pointer-events-none"
           aria-hidden="true"
@@ -38,12 +38,12 @@ export default function IndiaCanadaBanner({
                 <Sparkles size={14} className="text-[#ffd100]" />
                 India → Canada Route
               </span>
-              <span className="text-xs font-bold text-white/80 bg-[#f05a28]/20 text-[#ff8357] border border-[#f05a28]/40 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold bg-[#f05a28]/20 text-[#ff8357] border border-[#f05a28]/40 px-3 py-1 rounded-full">
                 🇮🇳 India ➔ 🇨🇦 Canada
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight">
               Shipping from India to Canada?{" "}
               <span className="text-[#ffd100]">We&apos;ve got you covered.</span>
             </h2>
@@ -72,11 +72,11 @@ export default function IndiaCanadaBanner({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-4">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-4">
               {showPageLink && (
                 <Link
                   href="/india-to-canada"
-                  className="group inline-flex items-center gap-2 bg-[#f05a28] hover:bg-[#c2410c] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 shadow-lg hover:shadow-orange-500/30 hover:-translate-y-0.5 active:translate-y-0"
+                  className="group inline-flex items-center justify-center gap-2 bg-[#f05a28] hover:bg-[#c2410c] text-white px-6 sm:px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 shadow-lg hover:shadow-orange-500/30 hover:-translate-y-0.5 active:translate-y-0"
                 >
                   <span>Explore India-to-Canada shipping</span>
                   <ArrowRight
@@ -89,17 +89,17 @@ export default function IndiaCanadaBanner({
               {/* Requirement: For India-to-Canada shipment quotations, use "Contact Us" as the only CTA */}
               <Link
                 href="/india-to-canada#i2c-form"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
               >
                 <span>Contact Us for Quote</span>
               </Link>
 
               <a
-                href="tel:+16729683390"
-                className="inline-flex items-center gap-2 text-white/80 hover:text-white text-xs sm:text-sm font-semibold px-3 py-2 transition-colors"
+                href="tel:+16046094168"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 text-white/80 hover:text-white text-xs sm:text-sm font-semibold px-3 py-2 transition-colors"
               >
                 <PhoneCall size={15} className="text-[#ffd100]" />
-                <span>(672) 968-3390</span>
+                <span>(604) 609-4168</span>
               </a>
             </div>
           </div>

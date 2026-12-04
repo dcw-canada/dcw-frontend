@@ -501,7 +501,7 @@ export default function SingleBlogPostPage({ params }: PageProps) {
       <main className="flex-1 pb-24">
         {/* Breadcrumb Navigation */}
         <div className="bg-white border-b border-[#d5dcdb]/60 py-3.5">
-          <div className="max-w-4xl mx-auto px-6 flex items-center justify-between">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
             <Link
               href="/blog"
               className="group inline-flex items-center gap-2 text-xs font-bold text-[#51626a] hover:text-[#f05a28] transition-all duration-200 hover:-translate-x-0.5"
@@ -529,7 +529,7 @@ export default function SingleBlogPostPage({ params }: PageProps) {
         </div>
 
         {/* Article Container */}
-        <article className="max-w-4xl mx-auto px-6 mt-10">
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 mt-8 sm:mt-10">
           {/* Header */}
           <header className="space-y-4 mb-8">
             <div className="flex items-center gap-2">
