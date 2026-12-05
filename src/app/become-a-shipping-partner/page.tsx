@@ -195,7 +195,7 @@ export default function ShippingPartnerPage() {
             }}
           />
 
-          <div className="wrap relative z-10 max-w-4xl text-center">
+          <div className="wrap relative z-10 max-w-4xl text-center reveal">
             <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#ffd100] bg-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-sm border border-white/10 mb-4">
               <Sparkles size={14} /> B2B Shipping Network
             </span>
@@ -211,10 +211,10 @@ export default function ShippingPartnerPage() {
         </section>
 
         {/* Content Body */}
-        <section className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-16 space-y-16">
+        <section className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 space-y-12 sm:space-y-16">
           {/* 4 Pillars Grid */}
           <div>
-            <div className="text-center max-w-2xl mx-auto mb-10">
+            <div className="text-center max-w-2xl mx-auto mb-10 reveal">
               <span className="text-xs font-bold uppercase tracking-widest text-[#f05a28]">
                 Why Partner With DCW
               </span>
@@ -228,12 +228,12 @@ export default function ShippingPartnerPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {partnerPillars.map((p) => {
+              {partnerPillars.map((p, idx) => {
                 const Icon = p.icon;
                 return (
                   <div
                     key={p.title}
-                    className="group bg-white p-8 rounded-3xl border border-[#d5dcdb] hover:border-[#b0bcba] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+                    className={`group bg-white p-6 sm:p-8 rounded-3xl border border-[#d5dcdb] hover:border-[#b0bcba] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between reveal delay-${Math.min(400, (idx + 1) * 100)}`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4">
@@ -258,7 +258,7 @@ export default function ShippingPartnerPage() {
           </div>
 
           {/* Who Partners with DCW */}
-          <div className="bg-[#0b2f3a] text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
+          <div className="bg-[#0b2f3a] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-12 shadow-xl relative overflow-hidden reveal-scale">
             <div className="relative z-10 w-full">
               <span className="text-xs font-bold uppercase tracking-widest text-[#ffd100]">
                 Target Collaborations
@@ -293,7 +293,7 @@ export default function ShippingPartnerPage() {
           </div>
 
           {/* Application Form */}
-          <div className="bg-white rounded-3xl border border-[#d5dcdb] shadow-xl overflow-hidden">
+          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#d5dcdb] shadow-xl overflow-hidden reveal">
             <div className="bg-gradient-to-r from-[#0b2f3a] to-[#14434f] px-8 sm:px-12 py-7 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-black uppercase tracking-widest text-[#ffd100]">

@@ -378,7 +378,7 @@ export default function BookingsTable() {
 
             <div className="p-6 space-y-6 text-sm">
               {/* Route */}
-              <div className="flex items-center justify-between bg-[#eef1f0] p-4 rounded-xl">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#eef1f0] p-4 rounded-xl">
                 <div className="text-center">
                   <div className="text-xs text-[#51626a] font-bold uppercase mb-1">
                     Origin
@@ -405,7 +405,7 @@ export default function BookingsTable() {
               </div>
 
               {/* Shipper & Receiver Details */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="bg-[#eef1f0] p-4 rounded-xl">
                   <p className="text-[10px] font-bold text-[#51626a] uppercase mb-1">
                     Shipper

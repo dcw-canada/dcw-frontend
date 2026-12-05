@@ -167,7 +167,7 @@ export default function RequestQuotePage() {
             }}
           />
 
-          <div className="wrap relative z-10 max-w-4xl text-center">
+          <div className="wrap relative z-10 max-w-4xl text-center reveal">
             <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#ffd100] bg-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-sm border border-white/10 mb-4">
               <Sparkles size={14} /> Competitive Canadian Import Rates
             </span>
@@ -186,12 +186,12 @@ export default function RequestQuotePage() {
         <section className="w-full max-w-[1500px] mx-auto px-4 sm:px-8 lg:px-12 py-14 space-y-12">
           {/* Top 3 Trust Badges */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {quoteBenefits.map((b) => {
+            {quoteBenefits.map((b, idx) => {
               const Icon = b.icon;
               return (
                 <div
                   key={b.title}
-                  className="bg-white p-6 rounded-2xl border border-[#d5dcdb] shadow-sm flex items-start gap-4"
+                  className={`bg-white p-6 rounded-2xl border border-[#d5dcdb] shadow-sm flex items-start gap-4 reveal delay-${Math.min(300, (idx + 1) * 100)}`}
                 >
                   <div className="w-12 h-12 rounded-xl bg-[#0b2f3a] flex items-center justify-center shrink-0 shadow-sm">
                     <Icon size={22} className={b.color} />
@@ -210,7 +210,7 @@ export default function RequestQuotePage() {
           </div>
 
           {/* India to Canada Route Callout */}
-          <div className="bg-gradient-to-r from-[#0b2f3a] to-[#14434f] text-white rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4 border border-white/10 shadow-lg">
+          <div className="bg-gradient-to-r from-[#0b2f3a] to-[#14434f] text-white rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4 border border-white/10 shadow-lg reveal-scale">
             <div className="flex items-center gap-3.5">
               <span className="text-2xl">🇮🇳➔🇨🇦</span>
               <div>
@@ -232,7 +232,7 @@ export default function RequestQuotePage() {
           </div>
 
           {/* Quote Form */}
-          <div className="bg-white rounded-3xl border border-[#d5dcdb] shadow-xl overflow-hidden">
+          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#d5dcdb] shadow-xl overflow-hidden reveal">
             <div className="bg-gradient-to-r from-[#0b2f3a] to-[#14434f] px-8 sm:px-12 py-7 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-black uppercase tracking-widest text-[#ffd100]">
@@ -556,7 +556,7 @@ export default function RequestQuotePage() {
               {status === "error" && (
                 <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-600 text-sm font-bold text-center">
                   Could not submit your request. Please try again or call our
-                  operations desk directly at (672) 968-3390.
+                  operations desk directly at (604) 609-4168.
                 </div>
               )}
             </form>
@@ -578,10 +578,10 @@ export default function RequestQuotePage() {
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <a
-                href="tel:+16729683390"
+                href="tel:+16046094168"
                 className="bg-[#f05a28] hover:bg-[#c2410c] text-white px-6 py-3 rounded-xl font-bold text-xs sm:text-sm transition flex items-center gap-2"
               >
-                <Phone size={15} /> Call (672) 968-3390
+                <Phone size={15} /> Call (604) 609-4168
               </a>
               <Link
                 href="/book-a-call"

@@ -14,6 +14,7 @@ import {
   FileSpreadsheet,
   Package,
   Receipt,
+  X,
 } from "lucide-react";
 
 export type AdminTab =
@@ -33,12 +34,16 @@ interface AdminSidebarProps {
   activeTab: AdminTab;
   setActiveTab: (tab: AdminTab) => void;
   onLogout: () => void;
+  mobileOpen?: boolean;
+  onClose?: () => void;
 }
 
 export default function AdminSidebar({
   activeTab,
   setActiveTab,
   onLogout,
+  mobileOpen = false,
+  onClose,
 }: AdminSidebarProps) {
   const navItems = [
     { id: "dashboard" as AdminTab, label: "Dashboard", icon: LayoutDashboard },
@@ -55,21 +60,45 @@ export default function AdminSidebar({
   ];
 
   return (
-    <aside className="w-72 bg-[#0b2f3a] text-white flex flex-col h-screen sticky top-0 shrink-0 border-r border-[#14434f] shadow-2xl select-none z-30">
-      <div className="p-6 border-b border-[#14434f]/80 flex items-center gap-3 bg-[#08242c]">
-        <div className="w-10 h-10 rounded-xl bg-white p-2 flex items-center justify-center shadow-md shrink-0">
-          <Image
-            src="/images/logo-icon.svg"
-            alt="DCW"
-            width={26}
-            height={26}
-            className="w-full h-full object-contain"
-          />
+    <>
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-[#0b2f3a]/60 backdrop-blur-xs lg:hidden"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#0b2f3a] text-white flex flex-col h-dvh lg:h-screen lg:sticky lg:top-0 shrink-0 border-r border-[#14434f] shadow-2xl select-none transition-transform duration-200 ease-out lg:translate-x-0 ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        <div className="p-5 sm:p-6 border-b border-[#14434f]/80 flex items-center justify-between gap-3 bg-[#08242c]">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-white p-2 flex items-center justify-center shadow-md shrink-0">
+              <Image
+                src="/images/logo-icon.svg"
+                alt="DCW"
+                width={26}
+                height={26}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <h2 className="text-xl font-black text-white tracking-tight">
+              DCW Admin
+            </h2>
+          </div>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close admin menu"
+              className="lg:hidden p-2 rounded-lg text-[#d5dcdb] hover:text-white hover:bg-[#14434f]"
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
-        <h2 className="text-xl font-black text-white tracking-tight">
-          DCW Admin
-        </h2>
-      </div>
 
       <div className="flex-1 overflow-y-auto px-4 py-6">
         <div className="px-3 mb-2 text-[10px] font-black tracking-widest text-[#d5dcdb]/40 uppercase">
@@ -82,7 +111,10 @@ export default function AdminSidebar({
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  onClose?.();
+                }}
                 type="button"
                 className={`w-full flex items-center justify-between px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200 group text-left ${
                   isActive
@@ -126,5 +158,6 @@ export default function AdminSidebar({
         </button>
       </div>
     </aside>
+    </>
   );
 }

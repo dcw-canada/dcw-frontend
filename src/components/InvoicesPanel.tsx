@@ -58,7 +58,7 @@ export default function InvoicesPanel() {
   const [search, setSearch] = useState("");
   const [preview, setPreview] = useState<Booking | null>(null);
 
-  const fetchBookings = async () => {
+  const fetchBookings = async (showToast = false) => {
     setLoading(true);
     try {
       const { data } = await api.get("/bookings");
@@ -66,6 +66,9 @@ export default function InvoicesPanel() {
         ? data
         : data.bookings || data.data || [];
       setBookings(list.filter((b: Booking) => b.status === "CONFIRMED"));
+      if (showToast) {
+        toast.success("Confirmed bookings refreshed.");
+      }
     } catch (err) {
       console.error(err);
       toast.error("Failed to load confirmed bookings.");
@@ -99,6 +102,7 @@ export default function InvoicesPanel() {
     win.document.open();
     win.document.write(html);
     win.document.close();
+    toast.info(`Opening printable invoice for ${b.awbNo}...`);
     win.onload = () => {
       setTimeout(() => {
         win.focus();
@@ -121,7 +125,7 @@ export default function InvoicesPanel() {
           />
         </div>
         <button
-          onClick={fetchBookings}
+          onClick={() => fetchBookings(true)}
           className="px-3 py-2 bg-[#eef1f0] hover:bg-[#d5dcdb] rounded-lg text-sm font-semibold flex items-center gap-1.5 transition-colors"
         >
           <RefreshCw className="w-4 h-4" /> Refresh

@@ -17,6 +17,8 @@ import {
   ArrowRight,
   BookOpen,
   Plane,
+  CreditCard,
+  RotateCcw,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -53,10 +55,10 @@ export default function Navbar() {
     <>
       <div className="utility-bar">
         <div className="wrap utility-bar__inner">
-          <Link href="/get-quote">Get instant quote</Link>
-          <Link href="/track-shipment">Track shipment</Link>
-          <Link href="/book-a-call">Talk to our team</Link>
-          <a href="tel:+16729683390">(672) 968-3390</a>
+          <Link href="/get-quote" className="hidden sm:inline">Get instant quote</Link>
+          <Link href="/track-shipment" className="hidden sm:inline">Track shipment</Link>
+          <Link href="/book-a-call" className="hidden md:inline">Talk to our team</Link>
+          <a href="tel:+16046094168">(604) 609-4168</a>
           <a href="mailto:info@dcwsolution.ca">info@dcwsolution.ca</a>
         </div>
       </div>
@@ -69,7 +71,7 @@ export default function Navbar() {
               alt="DCW Solutions Inc."
               width={1024}
               height={423}
-              className="h-16 sm:h-20 w-auto object-contain"
+              className="h-11 sm:h-14 lg:h-20 w-auto object-contain"
               priority
             />
           </Link>
@@ -110,7 +112,7 @@ export default function Navbar() {
               {activeDropdown === "services" && (
                 <div
                   onMouseLeave={() => setActiveDropdown(null)}
-                  className="dropdown-menu-popover lg:absolute lg:top-full lg:left-0 lg:mt-1 lg:w-72 bg-white rounded-xl shadow-xl lg:border lg:border-gray-100 p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                  className="dropdown-menu-popover mt-1 mb-2 pl-2 border-l-2 border-[#d5dcdb] lg:border-l-0 lg:mb-0 lg:absolute lg:top-full lg:left-0 lg:mt-1 lg:w-72 bg-white rounded-xl lg:shadow-xl lg:border lg:border-gray-100 p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                 >
                   <Link
                     href="/india-to-canada"
@@ -192,6 +194,26 @@ export default function Navbar() {
                       </div>
                     </div>
                   </Link>
+
+                  <div className="my-1 border-t border-gray-100"></div>
+
+                  <Link
+                    href="/refund-cancellation-policy"
+                    onClick={closeMenu}
+                    className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#eef1f0] transition-colors group/item"
+                  >
+                    <div className="mt-0.5 p-1.5 rounded-md bg-[#0b2f3a]/5 text-[#0b2f3a] group-hover/item:bg-[#f05a28]/10 group-hover/item:text-[#f05a28] transition-colors">
+                      <RotateCcw size={17} />
+                    </div>
+                    <div>
+                      <div className="font-bold text-sm text-[#0b2f3a] group-hover/item:text-[#f05a28]">
+                        Refund &amp; Cancellation Policy
+                      </div>
+                      <div className="text-xs text-[#51626a] leading-tight mt-0.5">
+                        Booking cancellations &amp; refund guidelines
+                      </div>
+                    </div>
+                  </Link>
                 </div>
               )}
             </div>
@@ -216,7 +238,7 @@ export default function Navbar() {
               {activeDropdown === "tools" && (
                 <div
                   onMouseLeave={() => setActiveDropdown(null)}
-                  className="dropdown-menu-popover lg:absolute lg:top-full lg:left-0 lg:mt-1 lg:w-72 bg-white rounded-xl shadow-xl lg:border lg:border-gray-100 p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                  className="dropdown-menu-popover mt-1 mb-2 pl-2 border-l-2 border-[#d5dcdb] lg:border-l-0 lg:mb-0 lg:absolute lg:top-full lg:left-0 lg:mt-1 lg:w-72 bg-white rounded-xl lg:shadow-xl lg:border lg:border-gray-100 p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                 >
                   <Link
                     href="/get-quote"
@@ -271,6 +293,24 @@ export default function Navbar() {
                       </div>
                     </div>
                   </Link>
+
+                  <Link
+                    href="/make-payment"
+                    onClick={closeMenu}
+                    className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#eef1f0] transition-colors group/item"
+                  >
+                    <div className="mt-0.5 p-1.5 rounded-md bg-[#0b2f3a]/5 text-[#0b2f3a] group-hover/item:bg-[#f05a28]/10 group-hover/item:text-[#f05a28] transition-colors">
+                      <CreditCard size={17} />
+                    </div>
+                    <div>
+                      <div className="font-bold text-sm text-[#0b2f3a] group-hover/item:text-[#f05a28]">
+                        Make Payment
+                      </div>
+                      <div className="text-xs text-[#51626a] leading-tight mt-0.5">
+                        Pay Canadian customs duty &amp; tax online
+                      </div>
+                    </div>
+                  </Link>
                 </div>
               )}
             </div>
@@ -295,7 +335,7 @@ export default function Navbar() {
               {activeDropdown === "company" && (
                 <div
                   onMouseLeave={() => setActiveDropdown(null)}
-                  className="dropdown-menu-popover lg:absolute lg:top-full lg:left-0 lg:mt-1 lg:w-72 bg-white rounded-xl shadow-xl lg:border lg:border-gray-100 p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                  className="dropdown-menu-popover mt-1 mb-2 pl-2 border-l-2 border-[#d5dcdb] lg:border-l-0 lg:mb-0 lg:absolute lg:top-full lg:left-0 lg:mt-1 lg:w-72 bg-white rounded-xl lg:shadow-xl lg:border lg:border-gray-100 p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                 >
                   <Link
                     href="/about-us"
@@ -396,7 +436,7 @@ export default function Navbar() {
             <Link
               href="/book-shipment"
               onClick={closeMenu}
-              className="bg-[#f05a28] hover:bg-[#c2410c] text-white px-5 py-2.5 rounded-xl lg:ml-2 font-bold shadow-sm hover:shadow-md hover:shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 inline-block text-center whitespace-nowrap"
+              className="nav-cta w-full lg:w-auto mt-2 lg:mt-0 bg-[#f05a28] hover:bg-[#c2410c] text-white px-5 py-2.5 rounded-xl lg:ml-2 font-bold shadow-sm hover:shadow-md hover:shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 inline-block text-center whitespace-nowrap"
             >
               Book Shipment
             </Link>

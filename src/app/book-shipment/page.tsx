@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import api from "@/lib/api";
 import { jsPDF } from "jspdf";
+import { toast } from "react-toastify";
 
 const INDIAN_STATES = [
   { value: "PB", label: "Punjab" },
@@ -128,8 +129,11 @@ export default function BookShipmentPage() {
   const chargeableWeight = Math.ceil(Math.max(totalWeight, totalVolWt));
 
   const handleCalculateRate = async () => {
-    if (!shipper.shipperState)
-      return setError("Please select the pickup state in India.");
+    if (!shipper.shipperState) {
+      const msg = "Please select the pickup state in India.";
+      toast.error(msg);
+      return setError(msg);
+    }
     setError("");
     setLoading(true);
     try {
@@ -140,9 +144,12 @@ export default function BookShipmentPage() {
       if (data.success) {
         setRateResult(data.data);
         setStep(4);
+        toast.success("Shipping rate calculated!");
       }
     } catch (err: any) {
-      setError(err.response?.data?.error || "Failed to calculate rate.");
+      const msg = err.response?.data?.error || "Failed to calculate rate.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -162,9 +169,14 @@ export default function BookShipmentPage() {
       if (data.success) {
         setBookingSuccess(data.booking);
         setStep(5);
+        toast.success(
+          `Shipment booked! AWB: ${data.booking?.awbNo || "Confirmed"}`,
+        );
       }
     } catch (err: any) {
-      setError(err.response?.data?.error || "Failed to confirm booking.");
+      const msg = err.response?.data?.error || "Failed to confirm booking.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -576,6 +588,7 @@ export default function BookShipmentPage() {
       "-",
     );
     pdf.save(`shipment-booking-${awbNo}.pdf`);
+    toast.success("Booking confirmation PDF downloaded.");
   };
 
   const inp =
@@ -585,7 +598,7 @@ export default function BookShipmentPage() {
 
   return (
     <div className="min-h-screen bg-[#eef1f0] text-[#0b2f3a] font-[Archivo] flex flex-col antialiased">
-      <section className="relative bg-[#0b2f3a] overflow-hidden py-10 px-6">
+      <section className="relative bg-[#0b2f3a] overflow-hidden py-8 sm:py-10 px-4 sm:px-6">
         <div className="max-w-7xl w-full mx-auto flex flex-col relative z-10 gap-3">
           <div className="flex items-center gap-2 text-[12px] font-semibold text-white/50">
             <Link href="/" className="hover:text-white">
@@ -594,15 +607,15 @@ export default function BookShipmentPage() {
             <span className="text-white/30">/</span>
             <span className="text-white">Book Shipment</span>
           </div>
-          <h1 className="text-[36px] md:text-[44px] font-black text-white leading-tight">
+          <h1 className="text-2xl sm:text-[36px] md:text-[44px] font-black text-white leading-tight">
             Book a Shipment (India → Canada)
           </h1>
         </div>
       </section>
 
-      <main className="flex-grow max-w-5xl w-full mx-auto px-6 py-12">
+      <main className="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {step <= 4 && (
-          <div className="bg-white rounded-2xl p-6 mb-8 border border-[#d5dcdb] shadow-sm overflow-x-auto">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8 border border-[#d5dcdb] shadow-sm overflow-x-auto">
             <div className="flex items-center justify-between min-w-[500px]">
               {[
                 { num: 1, label: "Pickup (India)", icon: MapPin },
@@ -781,7 +794,9 @@ export default function BookShipmentPage() {
                     !shipper.shipperState ||
                     !shipper.shipperCity
                   ) {
-                    setError("Please fill required pickup fields.");
+                    const msg = "Please fill required pickup fields.";
+                    setError(msg);
+                    toast.error(msg);
                     return;
                   }
                   setError("");
@@ -930,7 +945,9 @@ export default function BookShipmentPage() {
                     !receiver.receiverCity ||
                     !receiver.receiverZipcode
                   ) {
-                    setError("Please fill required delivery fields.");
+                    const msg = "Please fill required delivery fields.";
+                    setError(msg);
+                    toast.error(msg);
                     return;
                   }
                   setError("");

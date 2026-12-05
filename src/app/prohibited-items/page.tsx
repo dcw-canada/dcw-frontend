@@ -102,7 +102,7 @@ export default function ProhibitedItemsPage() {
             </Link>
 
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-              <div className="max-w-4xl">
+              <div className="max-w-4xl reveal-left">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/20 border border-red-400/30 text-red-200 text-xs font-bold uppercase tracking-wider mb-4">
                   <AlertTriangle size={14} className="text-red-400" />
                   Strict Compliance Notice
@@ -115,7 +115,7 @@ export default function ProhibitedItemsPage() {
                 </p>
               </div>
 
-              <div className="shrink-0 bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15 max-w-sm">
+              <div className="w-full lg:max-w-sm shrink-0 bg-white/10 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-white/15 reveal-right delay-100">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-9 h-9 rounded-lg bg-[#ffd100] text-[#0b2f3a] flex items-center justify-center font-black text-base">
                     !
@@ -134,8 +134,8 @@ export default function ProhibitedItemsPage() {
         <section className="py-14 sm:py-20">
           <div className="wrap max-w-7xl">
             {/* Regulatory overview banner */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#d5dcdb] shadow-sm mb-12">
-              <div className="flex items-start gap-5">
+            <div className="bg-white rounded-2xl p-5 sm:p-8 border border-[#d5dcdb] shadow-sm mb-10 sm:mb-12 reveal">
+              <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#f05a28]/10 text-[#f05a28] flex items-center justify-center shrink-0 mt-0.5">
                   <FileText size={26} />
                 </div>
@@ -157,7 +157,7 @@ export default function ProhibitedItemsPage() {
                 return (
                   <div
                     key={cat.title}
-                    className="bg-white rounded-2xl border border-[#d5dcdb] shadow-sm overflow-hidden hover:border-[#f05a28]/40 transition-colors"
+                    className={`bg-white rounded-2xl border border-[#d5dcdb] shadow-sm overflow-hidden hover:border-[#f05a28]/40 transition-colors reveal delay-${Math.min(300, ((idx % 3) + 1) * 100)}`}
                   >
                     <div className="p-6 sm:p-7 border-b border-[#eef1f0] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/60">
                       <div className="flex items-center gap-4">
@@ -201,7 +201,7 @@ export default function ProhibitedItemsPage() {
             </div>
 
             {/* Assistance Card */}
-            <div className="mt-12 bg-gradient-to-br from-[#0b2f3a] to-[#14434f] rounded-2xl p-8 sm:p-12 text-white shadow-lg border border-white/10 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div className="mt-12 bg-gradient-to-br from-[#0b2f3a] to-[#14434f] rounded-2xl p-8 sm:p-12 text-white shadow-lg border border-white/10 flex flex-col lg:flex-row items-center justify-between gap-8 reveal-scale">
               <div className="max-w-2xl">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#ffd100] block mb-2">
                   Unsure About Your Commodity?

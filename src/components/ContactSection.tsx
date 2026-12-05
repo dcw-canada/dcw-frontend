@@ -74,7 +74,7 @@ export default function ContactSection() {
             coordination, warehousing in Vancouver and Toronto, and Canada-wide
             last-mile delivery.
             <br /> Prefer to talk? Call{" "}
-            <a href="tel:+16729683390">(672) 968-3390</a> <br />
+            <a href="tel:+16046094168">(604) 609-4168</a> <br />
             <span>or email us at : </span>
             <a href="mailto:info@dcwsolution.ca">info@dcwsolution.ca</a>.
           </p>
@@ -91,7 +91,14 @@ export default function ContactSection() {
             onChange={(e) =>
               setFormData({ ...formData, _gotcha: e.target.value })
             }
-            style={{ position: "absolute", left: "-9999px", opacity: 0 }}
+            style={{
+              position: "absolute",
+              left: "-9999px",
+              width: "1px",
+              height: "1px",
+              opacity: 0,
+              pointerEvents: "none",
+            }}
             aria-hidden="true"
           />
 
@@ -147,7 +154,7 @@ export default function ContactSection() {
                 pattern="[0-9]+"
                 autoComplete="tel"
                 required
-                placeholder="e.g. 6729683390"
+                placeholder="e.g. 6046094168"
                 value={formData.phone}
                 onChange={(event) =>
                   setFormData({

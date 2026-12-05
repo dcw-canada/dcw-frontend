@@ -6,7 +6,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { type BlogPost, type BlogBlock, BLOG_POSTS } from "../data";
+import {
+  type BlogPost,
+  type BlogBlock,
+  BLOG_POSTS,
+  getBlogFallbackImage,
+  normalizeBlogImageUrl,
+} from "../data";
+import BlogImage from "@/components/BlogImage";
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,6 +26,7 @@ import {
   Check,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import { toast } from "react-toastify";
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
@@ -52,7 +60,7 @@ function SlideshowBlock({ block }: { block: BlogBlock }) {
     <div className="my-8 bg-[#eef1f0] rounded-2xl p-4 border border-[#d5dcdb] overflow-hidden shadow-sm">
       <div className="relative rounded-xl overflow-hidden bg-black/5 aspect-[16/9] flex items-center justify-center">
         {currentImage.src ? (
-          <img
+          <BlogImage
             src={currentImage.src}
             alt={currentImage.alt || `Slide ${currentIndex + 1}`}
             className="w-full h-full object-cover"
@@ -168,6 +176,7 @@ export default function SingleBlogPostPage({ params }: PageProps) {
     if (typeof window !== "undefined") {
       navigator.clipboard.writeText(window.location.href);
       setCopied(true);
+      toast.success("Article link copied to clipboard!");
       setTimeout(() => setCopied(false), 3000);
     }
   };
@@ -206,7 +215,7 @@ export default function SingleBlogPostPage({ params }: PageProps) {
             >
               <div className="w-full md:w-56 shrink-0 space-y-1">
                 <div className="aspect-square rounded-2xl overflow-hidden border border-[#d5dcdb] bg-[#eef1f0] shadow-sm">
-                  <img
+                  <BlogImage
                     src={block.src}
                     alt={block.alt || "Illustration"}
                     className="w-full h-full object-cover"
@@ -250,7 +259,7 @@ export default function SingleBlogPostPage({ params }: PageProps) {
             <div key={index} className="my-6 space-y-4">
               {isTop && (
                 <div className="rounded-2xl overflow-hidden border border-[#d5dcdb] bg-[#eef1f0]">
-                  <img
+                  <BlogImage
                     src={block.src}
                     alt={block.alt || "Article graphic"}
                     className="w-full h-auto max-h-96 object-cover"
@@ -283,7 +292,7 @@ export default function SingleBlogPostPage({ params }: PageProps) {
               </div>
               {!isTop && (
                 <div className="rounded-2xl overflow-hidden border border-[#d5dcdb] bg-[#eef1f0]">
-                  <img
+                  <BlogImage
                     src={block.src}
                     alt={block.alt || "Article graphic"}
                     className="w-full h-auto max-h-96 object-cover"
@@ -470,7 +479,7 @@ export default function SingleBlogPostPage({ params }: PageProps) {
           <div key={index} className="my-8 space-y-2 text-center">
             {block.src ? (
               <div className="rounded-2xl overflow-hidden border border-[#d5dcdb] bg-[#eef1f0] shadow-sm inline-block max-w-full">
-                <img
+                <BlogImage
                   src={block.src}
                   alt={block.alt || "Article Illustration"}
                   className="w-full h-auto max-h-[500px] object-cover"
@@ -501,7 +510,7 @@ export default function SingleBlogPostPage({ params }: PageProps) {
       <main className="flex-1 pb-24">
         {/* Breadcrumb Navigation */}
         <div className="bg-white border-b border-[#d5dcdb]/60 py-3.5">
-          <div className="max-w-4xl mx-auto px-6 flex items-center justify-between">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
             <Link
               href="/blog"
               className="group inline-flex items-center gap-2 text-xs font-bold text-[#51626a] hover:text-[#f05a28] transition-all duration-200 hover:-translate-x-0.5"
@@ -529,9 +538,9 @@ export default function SingleBlogPostPage({ params }: PageProps) {
         </div>
 
         {/* Article Container */}
-        <article className="max-w-4xl mx-auto px-6 mt-10">
+        <article className="max-w-6xl mx-auto px-4 sm:px-6 mt-8 sm:mt-10">
           {/* Header */}
-          <header className="space-y-4 mb-8">
+          <header className="space-y-4 mb-8 reveal">
             <div className="flex items-center gap-2">
               <span className="bg-[#f05a28]/10 text-[#f05a28] text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full">
                 {post.tag}
@@ -573,23 +582,22 @@ export default function SingleBlogPostPage({ params }: PageProps) {
           </header>
 
           {/* Banner Graphic / Photo */}
-          {(post.bannerImage || post.previewImage) && (
-            <div className="rounded-3xl overflow-hidden mb-12 border border-[#d5dcdb] shadow-md bg-slate-900">
-              <picture>
-                {post.mobileBannerImage && (
-                  <source
-                    media="(max-width: 640px)"
-                    srcSet={post.mobileBannerImage}
-                  />
-                )}
-                <img
-                  src={post.bannerImage || post.previewImage}
-                  alt={post.bannerImageAlt || post.title}
-                  className="w-full h-auto max-h-[460px] object-cover"
+          <div className="rounded-2xl sm:rounded-3xl overflow-hidden mb-10 sm:mb-12 border border-[#d5dcdb] shadow-md bg-gradient-to-br from-[#0b2f3a] to-[#14434f] reveal-scale">
+            <picture>
+              {post.mobileBannerImage && (
+                <source
+                  media="(max-width: 640px)"
+                  srcSet={normalizeBlogImageUrl(post.mobileBannerImage)}
                 />
-              </picture>
-            </div>
-          )}
+              )}
+              <BlogImage
+                src={post.bannerImage || post.previewImage}
+                fallbackSrc={getBlogFallbackImage(post.category)}
+                alt={post.bannerImageAlt || post.previewImageAlt || post.title}
+                className="w-full h-64 sm:h-80 md:h-[420px] object-cover"
+              />
+            </picture>
+          </div>
 
           {/* Article Body */}
           <div className="space-y-4">
@@ -601,7 +609,7 @@ export default function SingleBlogPostPage({ params }: PageProps) {
           </div>
 
           {/* CTA Box at Bottom of Article */}
-          <div className="my-16 bg-gradient-to-br from-[#0b2f3a] via-[#14434f] to-[#08242c] rounded-3xl p-8 md:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="my-12 sm:my-16 bg-gradient-to-br from-[#0b2f3a] via-[#14434f] to-[#08242c] rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 reveal-scale">
             <div className="space-y-2">
               <span className="text-xs font-black uppercase tracking-widest text-[#ffd100]">
                 Ready to ship to Canada?
@@ -645,11 +653,11 @@ export default function SingleBlogPostPage({ params }: PageProps) {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {related.map((rel) => (
+                {related.map((rel, idx) => (
                   <Link
                     key={rel.slug}
                     href={`/blog/${rel.slug}`}
-                    className="bg-white rounded-2xl border border-[#d5dcdb] p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+                    className={`bg-white rounded-2xl border border-[#d5dcdb] p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between reveal delay-${Math.min(300, (idx + 1) * 100)}`}
                   >
                     <div className="space-y-2">
                       <span className="text-xs font-bold text-[#f05a28]">

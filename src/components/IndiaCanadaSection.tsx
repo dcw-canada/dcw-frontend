@@ -12,21 +12,21 @@ import {
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 const WA_I2C =
-  "https://wa.me/16729683390?text=" +
+  "https://wa.me/16046094168?text=" +
   encodeURIComponent("Hi DCW, I'd like help shipping from India to Canada.");
 
 export default function IndiaCanadaSection() {
   return (
     <section id="india-to-canada" className="section section--paper relative overflow-hidden">
       <div className="wrap space-y-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-6 reveal-left">
             <div className="inline-flex items-center gap-2 bg-[#f05a28]/10 text-[#c2410c] px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#f05a28]/20">
               <span className="w-2 h-2 rounded-full bg-[#f05a28]" />
               <span>New route, launching soon</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0b2f3a] tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0b2f3a] tracking-tight leading-tight">
               Ship from India to Canada with confidence
             </h2>
 
@@ -81,10 +81,10 @@ export default function IndiaCanadaSection() {
               </li>
             </ul>
 
-            <div className="flex flex-wrap items-center gap-4 pt-3">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-3">
               <Link
                 href="/india-to-canada"
-                className="inline-flex items-center gap-2 bg-[#f05a28] hover:bg-[#c2410c] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 shadow-md hover:shadow-orange-500/25 hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center justify-center gap-2 bg-[#f05a28] hover:bg-[#c2410c] text-white px-6 sm:px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 shadow-md hover:shadow-orange-500/25 hover:-translate-y-0.5 active:translate-y-0"
               >
                 <span>Explore India-to-Canada shipping</span>
                 <ArrowRight size={18} />
@@ -93,7 +93,7 @@ export default function IndiaCanadaSection() {
               {/* Requirement: For India-to-Canada shipment quotations, use "Contact Us" as the only CTA */}
               <Link
                 href="/india-to-canada#i2c-form"
-                className="inline-flex items-center gap-2 bg-white hover:bg-[#eef1f0] text-[#0b2f3a] border border-[#d5dcdb] px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#eef1f0] text-[#0b2f3a] border border-[#d5dcdb] px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5"
               >
                 <span>Contact Us for Quote</span>
               </Link>
@@ -112,8 +112,8 @@ export default function IndiaCanadaSection() {
             </p>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="bg-[#0b2f3a] text-white rounded-3xl p-7 sm:p-8 shadow-xl border border-white/10 space-y-6">
+          <div className="lg:col-span-5 reveal-right delay-100">
+            <div className="bg-[#0b2f3a] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl border border-white/10 space-y-5 sm:space-y-6">
               <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <div className="flex items-center gap-2">
                   <Plane className="text-[#ffd100]" size={20} />

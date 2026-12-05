@@ -18,6 +18,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import api from "@/lib/api";
+import { toast } from "react-toastify";
 
 const INDIAN_STATES = [
   { value: "PB", label: "Punjab" },
@@ -48,9 +49,16 @@ export default function GetQuotePage() {
     e.preventDefault();
     setError("");
     setResult(null);
-    if (!weight || Number(weight) <= 0)
-      return setError("Please enter a valid weight.");
-    if (!state) return setError("Please select the origin state.");
+    if (!weight || Number(weight) <= 0) {
+      const msg = "Please enter a valid weight.";
+      toast.error(msg);
+      return setError(msg);
+    }
+    if (!state) {
+      const msg = "Please select the origin state.";
+      toast.error(msg);
+      return setError(msg);
+    }
 
     setLoading(true);
     try {
@@ -58,9 +66,14 @@ export default function GetQuotePage() {
         weight: Number(weight),
         state,
       });
-      if (data.success) setResult(data.data);
+      if (data.success) {
+        setResult(data.data);
+        toast.success("Instant shipping quote calculated!");
+      }
     } catch (err: any) {
-      setError(err.response?.data?.error || "Failed to calculate rate.");
+      const msg = err.response?.data?.error || "Failed to calculate rate.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -76,7 +89,7 @@ export default function GetQuotePage() {
     <div className="min-h-screen bg-[#eef1f0] text-[#0b2f3a] font-[Archivo] flex flex-col antialiased">
       <Navbar />
 
-      <section className="relative bg-[#0b2f3a] overflow-hidden min-h-[220px] flex items-center py-12 px-6">
+      <section className="relative bg-[#0b2f3a] overflow-hidden min-h-[180px] sm:min-h-[220px] flex items-center py-8 sm:py-12 px-4 sm:px-6">
         <div className="max-w-7xl w-full mx-auto flex flex-col relative z-10 gap-3">
           <div className="flex items-center gap-2 text-[12px] font-semibold text-white/50">
             <Link href="/" className="hover:text-white transition-colors duration-200">
@@ -91,7 +104,7 @@ export default function GetQuotePage() {
               <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#ffd100] bg-white/10 px-3 py-1 rounded-full mb-2">
                 <Sparkles size={13} /> India ➔ Canada Lane
               </span>
-              <h1 className="text-[32px] md:text-[44px] font-black text-white leading-tight">
+              <h1 className="text-2xl sm:text-[32px] md:text-[44px] font-black text-white leading-tight">
                 India to Canada Shipping Rates
               </h1>
             </div>
@@ -107,9 +120,9 @@ export default function GetQuotePage() {
         </div>
       </section>
 
-      <main className="flex-grow max-w-7xl w-full mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-5 bg-white rounded-[2rem] p-8 shadow-sm border border-[#d5dcdb] flex flex-col">
+      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+          <div className="lg:col-span-5 bg-white rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 shadow-sm border border-[#d5dcdb] flex flex-col reveal-left">
             <div className="mb-6">
               <div className="border border-[#f05a28]/50 text-[#f05a28] bg-[#f05a28]/10 rounded-full px-4 py-1 text-[11px] font-black w-fit mb-4">
                 Instant Rate Estimator
@@ -198,9 +211,9 @@ export default function GetQuotePage() {
             </form>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col gap-6">
+          <div className="lg:col-span-7 flex flex-col gap-6 reveal-right">
             {!result && !loading && (
-              <div className="bg-white rounded-[2rem] p-14 flex flex-col items-center justify-center text-center gap-4 flex-1 shadow-sm border border-[#d5dcdb]">
+              <div className="bg-white rounded-2xl sm:rounded-[2rem] p-8 sm:p-14 flex flex-col items-center justify-center text-center gap-4 flex-1 shadow-sm border border-[#d5dcdb]">
                 <PackageCheck size={56} className="text-[#d5dcdb]" />
                 <div>
                   <p className="text-[#0b2f3a] font-bold text-lg">
@@ -215,7 +228,7 @@ export default function GetQuotePage() {
             )}
 
             {loading && (
-              <div className="bg-white rounded-[2rem] p-14 flex flex-col items-center justify-center gap-4 flex-1 shadow-sm border border-[#d5dcdb]">
+              <div className="bg-white rounded-2xl sm:rounded-[2rem] p-8 sm:p-14 flex flex-col items-center justify-center gap-4 flex-1 shadow-sm border border-[#d5dcdb]">
                 <Loader2 size={44} className="text-[#f05a28] animate-spin" />
                 <p className="text-[#51626a] text-sm font-medium">
                   Fetching live rates from database...
@@ -225,7 +238,7 @@ export default function GetQuotePage() {
 
             {result && (
               <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4">
-                <div className="bg-white rounded-[2rem] border-2 border-[#f05a28] p-8 shadow-lg relative overflow-hidden">
+                <div className="bg-white rounded-2xl sm:rounded-[2rem] border-2 border-[#f05a28] p-5 sm:p-8 shadow-lg relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-64 h-64 bg-[#f05a28]/10 rounded-bl-full -z-10 opacity-50" />
                   <div className="flex items-center gap-2 mb-6">
                     <CheckCircle2 size={20} className="text-[#f05a28]" />
