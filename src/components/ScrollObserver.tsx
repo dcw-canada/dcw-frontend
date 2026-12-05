@@ -9,7 +9,6 @@ export default function ScrollObserver() {
   // Ensure every page navigation scrolls strictly to top (unless navigating to a specific hash)
   useEffect(() => {
     if (typeof window !== "undefined") {
-      // Prevent browser from restoring middle-of-page scroll positions
       if ("scrollRestoration" in window.history) {
         window.history.scrollRestoration = "manual";
       }
@@ -27,12 +26,13 @@ export default function ScrollObserver() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.05,
+        rootMargin: "0px 0px -20px 0px",
       }
     );
 
@@ -41,6 +41,12 @@ export default function ScrollObserver() {
         ".reveal, .reveal-scale, .reveal-left, .reveal-right, [data-reveal]"
       );
       targets.forEach((target) => {
+        if (target.classList.contains("revealed")) return;
+        const rect = target.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+          target.classList.add("revealed");
+          return;
+        }
         observer.observe(target);
       });
     };
