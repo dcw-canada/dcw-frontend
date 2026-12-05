@@ -26,7 +26,13 @@ import {
   Link2Off,
   ExternalLink,
 } from "lucide-react";
-import { BlogBlock, BlogPost, CATEGORIES } from "@/app/blog/data";
+import {
+  BlogBlock,
+  BlogPost,
+  CATEGORIES,
+  normalizeBlogImageUrl,
+} from "@/app/blog/data";
+import { toast } from "react-toastify";
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
@@ -62,13 +68,14 @@ function ImageUploadField({
       });
       const data = await res.json();
       if (data.success && data.url) {
-        onChange(data.url);
+        onChange(normalizeBlogImageUrl(data.url));
+        toast.success("Image uploaded successfully!");
       } else {
-        alert(data.message || "Failed to upload image");
+        toast.error(data.message || "Failed to upload image");
       }
     } catch (err) {
       console.error("Upload error:", err);
-      alert("Error uploading image");
+      toast.error("Error uploading image");
     } finally {
       setUploading(false);
     }
@@ -584,10 +591,6 @@ export default function BlogManager() {
   const [editingBlog, setEditingBlog] = useState<BlogPost | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [message, setMessage] = useState<{
-    text: string;
-    type: "success" | "error";
-  } | null>(null);
   const [insertMenuIndex, setInsertMenuIndex] = useState<number | null>(null);
 
   // Form State
@@ -636,8 +639,11 @@ export default function BlogManager() {
   };
 
   const showMsg = (text: string, type: "success" | "error") => {
-    setMessage({ text, type });
-    setTimeout(() => setMessage(null), 5000);
+    if (type === "success") {
+      toast.success(text);
+    } else {
+      toast.error(text);
+    }
   };
 
   const handleOpenNewForm = () => {
@@ -894,24 +900,6 @@ export default function BlogManager() {
           </button>
         )}
       </div>
-
-      {/* Message feedback Banner */}
-      {message && (
-        <div
-          className={`p-4 rounded-xl flex items-center gap-3 shadow-sm border ${
-            message.type === "success"
-              ? "bg-green-50 text-green-800 border-green-200"
-              : "bg-red-50 text-red-800 border-red-200"
-          }`}
-        >
-          {message.type === "success" ? (
-            <Check size={20} className="text-green-600 shrink-0" />
-          ) : (
-            <AlertCircle size={20} className="text-red-600 shrink-0" />
-          )}
-          <span className="text-sm font-semibold">{message.text}</span>
-        </div>
-      )}
 
       {/* Form Editor Section */}
       {isFormOpen ? (
@@ -1866,7 +1854,7 @@ export default function BlogManager() {
                                       if (rows.length === 0) return;
                                       const colsCount = rows[0].length;
                                       if (colsCount >= 8) {
-                                        alert("Maximum 8 columns allowed.");
+                                        toast.warning("Maximum 8 columns allowed.");
                                         return;
                                       }
                                       const newRows = rows.map((r) => [

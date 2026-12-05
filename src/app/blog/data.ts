@@ -69,6 +69,43 @@ export const CATEGORIES: { id: FilterCategory; label: string }[] = [
   { id: "news", label: "Company News" },
 ];
 
+const API_ORIGIN = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
+).replace(/\/api$/, "");
+
+const CATEGORY_FALLBACK_IMAGES: Record<string, string> = {
+  guides: "/images/services/india-canada.webp",
+  customs: "/images/services/customs-clearance.webp",
+  logistics: "/images/services/last-mile-delivery.webp",
+  gifting: "/images/about/warehouse-parcels-pallet.webp",
+  news: "/images/about/facility-exterior-6086.webp",
+};
+
+export function getBlogFallbackImage(category?: string): string {
+  if (category && CATEGORY_FALLBACK_IMAGES[category]) {
+    return CATEGORY_FALLBACK_IMAGES[category];
+  }
+  return "/images/about/warehouse-dock-floor.webp";
+}
+
+export function normalizeBlogImageUrl(url?: string): string {
+  if (!url) return "";
+  const trimmed = url.trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith("/uploads/")) {
+    return `${API_ORIGIN}${trimmed}`;
+  }
+  if (
+    trimmed.startsWith("http://") &&
+    (API_ORIGIN.startsWith("https://") ||
+      trimmed.includes("onrender.com") ||
+      trimmed.includes("dcwsolution.ca"))
+  ) {
+    return trimmed.replace(/^http:\/\//i, "https://");
+  }
+  return trimmed;
+}
+
 export const FEATURED_POST: BlogPost = {
   id: "featured",
   slug: "complete-guide-shipping-india-to-canada",
@@ -82,6 +119,8 @@ export const FEATURED_POST: BlogPost = {
   thumbClass: "thumb-featured",
   featured: true,
   publishedDate: "November 14, 2026",
+  previewImage: "/images/services/india-canada.webp",
+  bannerImage: "/images/services/india-canada.webp",
   author: {
     name: "DCW Logistics Team",
     avatarInitials: "DCW",
@@ -137,6 +176,8 @@ export const BLOG_POSTS: BlogPost[] = [
     thumbClass: "thumb-customs",
     featured: false,
     publishedDate: "November 10, 2026",
+    previewImage: "/images/services/customs-clearance.webp",
+    bannerImage: "/images/services/customs-clearance.webp",
     author: {
       name: "DCW Compliance Team",
       avatarInitials: "DCW",
@@ -161,6 +202,8 @@ export const BLOG_POSTS: BlogPost[] = [
     thumbClass: "thumb-logistics",
     featured: false,
     publishedDate: "November 5, 2026",
+    previewImage: "/images/services/last-mile-delivery.webp",
+    bannerImage: "/images/services/last-mile-delivery.webp",
     author: {
       name: "DCW Operations",
       avatarInitials: "DCW",

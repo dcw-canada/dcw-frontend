@@ -20,7 +20,7 @@ export default function IndiaCanadaSection() {
     <section id="india-to-canada" className="section section--paper relative overflow-hidden">
       <div className="wrap space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 reveal-left">
             <div className="inline-flex items-center gap-2 bg-[#f05a28]/10 text-[#c2410c] px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#f05a28]/20">
               <span className="w-2 h-2 rounded-full bg-[#f05a28]" />
               <span>New route, launching soon</span>
@@ -112,7 +112,7 @@ export default function IndiaCanadaSection() {
             </p>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 reveal-right delay-100">
             <div className="bg-[#0b2f3a] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl border border-white/10 space-y-5 sm:space-y-6">
               <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <div className="flex items-center gap-2">

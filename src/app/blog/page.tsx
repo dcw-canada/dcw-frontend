@@ -11,8 +11,11 @@ import {
   BLOG_POSTS,
   FEATURED_POST,
   CATEGORIES,
+  getBlogFallbackImage,
 } from "./data";
+import BlogImage from "@/components/BlogImage";
 import { ArrowRight, Clock, Calendar, Mail, CheckCircle, RefreshCw } from "lucide-react";
+import { toast } from "react-toastify";
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
@@ -49,11 +52,16 @@ export default function BlogPage(): React.ReactElement {
 
   const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
-    if (!email.trim()) return;
+    if (!email.trim()) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
     setSubscribing(true);
     // Simulate subscribe or post
     setTimeout(() => {
-      setNewsletterMessage("Thanks! You are now subscribed to DCW shipping updates.");
+      const msg = "Thanks! You are now subscribed to DCW shipping updates.";
+      setNewsletterMessage(msg);
+      toast.success(msg);
       setEmail("");
       setSubscribing(false);
       setTimeout(() => setNewsletterMessage(""), 5000);
@@ -73,23 +81,23 @@ export default function BlogPage(): React.ReactElement {
       <main className="flex-1 pb-20">
         {/* HERO SECTION */}
         <section className="bg-gradient-to-b from-[#eef1f0] via-[#f8fafc] to-[#f8fafc] pt-10 sm:pt-14 pb-8 sm:pb-10 border-b border-[#d5dcdb]/60">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="flex items-center gap-2 mb-4 text-xs font-black uppercase tracking-widest text-[#f05a28]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="flex items-center gap-2 mb-4 text-xs font-black uppercase tracking-widest text-[#f05a28] reveal">
               <span className="w-2.5 h-2.5 rounded-full bg-[#f05a28] animate-pulse"></span>
               <span>DCW Knowledge Hub &amp; Guides</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#0b2f3a] tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#0b2f3a] tracking-tight leading-tight max-w-4xl reveal delay-100">
               Logistics Insights, Customs &amp;{" "}
               <span className="text-[#f05a28]">Shipping Guides</span>
             </h1>
 
-            <p className="mt-4 text-base md:text-lg text-[#51626a] max-w-2xl leading-relaxed">
+            <p className="mt-4 text-base md:text-lg text-[#51626a] max-w-3xl leading-relaxed reveal delay-200">
               Practical guides to India → Canada courier transit, CBSA customs duties, door-to-door freight, and supply chain solutions.
             </p>
 
             {/* Category Filter Pills */}
-            <div className="flex flex-wrap gap-2.5 mt-8 pt-4 border-t border-[#d5dcdb]/60">
+            <div className="flex flex-wrap gap-2.5 mt-8 pt-4 border-t border-[#d5dcdb]/60 reveal delay-300">
               {CATEGORIES.map((cat) => {
                 const isActive = filter === cat.id;
                 return (
@@ -111,10 +119,10 @@ export default function BlogPage(): React.ReactElement {
           </div>
         </section>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-8 sm:mt-10 space-y-10 sm:space-y-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-8 sm:mt-10 space-y-10 sm:space-y-14">
           {/* FEATURED POST HERO CARD */}
           {filter === "all" && featuredPost && (
-            <div className="bg-white rounded-3xl border border-[#d5dcdb] p-6 md:p-10 shadow-sm hover:shadow-xl transition-all duration-300 group">
+            <div className="bg-white rounded-3xl border border-[#d5dcdb] p-6 md:p-10 shadow-sm hover:shadow-xl transition-all duration-300 group reveal-scale">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-7 space-y-4">
                   <div className="flex flex-wrap items-center gap-3">
@@ -169,29 +177,13 @@ export default function BlogPage(): React.ReactElement {
 
                 <div className="lg:col-span-5">
                   <Link href={`/blog/${featuredPost.slug}`}>
-                    <div className="h-64 md:h-80 w-full rounded-2xl overflow-hidden relative shadow-inner bg-gradient-to-br from-[#0b2f3a] via-[#14434f] to-[#08242c] flex flex-col items-center justify-center text-white p-6 group-hover:scale-[1.02] transition-transform duration-300">
-                      {featuredPost.previewImage ? (
-                        <img
-                          src={featuredPost.previewImage}
-                          alt={featuredPost.previewImageAlt || featuredPost.title}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : featuredPost.bannerImage ? (
-                        <img
-                          src={featuredPost.bannerImage}
-                          alt={featuredPost.bannerImageAlt || featuredPost.title}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <>
-                          <div className="text-6xl mb-3 drop-shadow-md">
-                            {featuredPost.icon || "🇨🇦"}
-                          </div>
-                          <span className="text-xs font-bold uppercase tracking-widest text-[#ffd100] text-center">
-                            DCW Official Guide
-                          </span>
-                        </>
-                      )}
+                    <div className="h-64 md:h-80 w-full rounded-2xl overflow-hidden relative shadow-inner bg-gradient-to-br from-[#0b2f3a] via-[#14434f] to-[#08242c] flex flex-col items-center justify-center text-white group-hover:scale-[1.02] transition-transform duration-300">
+                      <BlogImage
+                        src={featuredPost.previewImage || featuredPost.bannerImage}
+                        fallbackSrc={getBlogFallbackImage(featuredPost.category)}
+                        alt={featuredPost.previewImageAlt || featuredPost.bannerImageAlt || featuredPost.title}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                   </Link>
                 </div>
@@ -228,30 +220,19 @@ export default function BlogPage(): React.ReactElement {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredPosts.map((post) => (
+                {filteredPosts.map((post, idx) => (
                   <article
                     key={post._id || post.id || post.slug}
-                    className="bg-white rounded-2xl border border-[#d5dcdb] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group hover:-translate-y-1.5"
+                    className={`bg-white rounded-2xl border border-[#d5dcdb] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group hover:-translate-y-1.5 reveal delay-${Math.min(400, ((idx % 3) + 1) * 100)}`}
                   >
                     <Link href={`/blog/${post.slug}`} className="block relative overflow-hidden">
                       <div className="h-48 w-full bg-gradient-to-br from-[#0b2f3a] to-[#14434f] flex items-center justify-center text-white overflow-hidden">
-                        {post.previewImage ? (
-                          <img
-                            src={post.previewImage}
-                            alt={post.previewImageAlt || post.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                          />
-                        ) : post.bannerImage ? (
-                          <img
-                            src={post.bannerImage}
-                            alt={post.bannerImageAlt || post.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                          />
-                        ) : (
-                          <div className="text-5xl group-hover:scale-110 transition-transform duration-300">
-                            {post.icon || "📦"}
-                          </div>
-                        )}
+                        <BlogImage
+                          src={post.previewImage || post.bannerImage}
+                          fallbackSrc={getBlogFallbackImage(post.category)}
+                          alt={post.previewImageAlt || post.bannerImageAlt || post.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                        />
                       </div>
                       <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-[#0b2f3a] text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md transition-transform duration-200 group-hover:scale-105">
                         {post.tag}
@@ -292,7 +273,7 @@ export default function BlogPage(): React.ReactElement {
           </section>
 
           {/* NEWSLETTER SUBSCRIBE SECTION */}
-          <section className="bg-gradient-to-br from-[#0b2f3a] via-[#0e3b48] to-[#08242c] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 shadow-xl relative overflow-hidden">
+          <section className="bg-gradient-to-br from-[#0b2f3a] via-[#0e3b48] to-[#08242c] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 shadow-xl relative overflow-hidden reveal-scale">
             <div className="max-w-2xl relative z-10 space-y-4">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#ffd100]/20 text-[#ffd100] border border-[#ffd100]/30">
                 <Mail size={13} /> DCW Courier Dispatch

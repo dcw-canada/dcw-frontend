@@ -14,7 +14,7 @@ export default function BookCallPage() {
 
       <main className="section section--paper">
         <div className="wrap max-w-4xl py-10">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-12 reveal">
             <span className="text-xs font-bold uppercase tracking-widest text-[#f05a28] bg-[#f05a28]/10 px-3 py-1 rounded-full">
               Direct Operations Consultation
             </span>
@@ -28,7 +28,7 @@ export default function BookCallPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {/* Direct Phone / Immediate Call */}
-            <div className="bg-[#0b2f3a] text-white p-8 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+            <div className="bg-[#0b2f3a] text-white p-8 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between reveal-left">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-white/10 text-[#ffd100] flex items-center justify-center mb-6">
                   <Phone size={24} />
@@ -56,7 +56,7 @@ export default function BookCallPage() {
             </div>
 
             {/* WhatsApp & Email Booking */}
-            <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] hover:border-[#b0bcba] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+            <div className="bg-white p-8 rounded-2xl border border-[#d5dcdb] hover:border-[#b0bcba] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between reveal-right delay-100">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-[#eef1f0] text-[#0b2f3a] flex items-center justify-center mb-6">
                   <Calendar size={24} />

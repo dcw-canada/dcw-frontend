@@ -18,6 +18,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import api from "@/lib/api";
+import { toast } from "react-toastify";
 
 const INDIAN_STATES = [
   { value: "PB", label: "Punjab" },
@@ -48,9 +49,16 @@ export default function GetQuotePage() {
     e.preventDefault();
     setError("");
     setResult(null);
-    if (!weight || Number(weight) <= 0)
-      return setError("Please enter a valid weight.");
-    if (!state) return setError("Please select the origin state.");
+    if (!weight || Number(weight) <= 0) {
+      const msg = "Please enter a valid weight.";
+      toast.error(msg);
+      return setError(msg);
+    }
+    if (!state) {
+      const msg = "Please select the origin state.";
+      toast.error(msg);
+      return setError(msg);
+    }
 
     setLoading(true);
     try {
@@ -58,9 +66,14 @@ export default function GetQuotePage() {
         weight: Number(weight),
         state,
       });
-      if (data.success) setResult(data.data);
+      if (data.success) {
+        setResult(data.data);
+        toast.success("Instant shipping quote calculated!");
+      }
     } catch (err: any) {
-      setError(err.response?.data?.error || "Failed to calculate rate.");
+      const msg = err.response?.data?.error || "Failed to calculate rate.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -109,7 +122,7 @@ export default function GetQuotePage() {
 
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          <div className="lg:col-span-5 bg-white rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 shadow-sm border border-[#d5dcdb] flex flex-col">
+          <div className="lg:col-span-5 bg-white rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 shadow-sm border border-[#d5dcdb] flex flex-col reveal-left">
             <div className="mb-6">
               <div className="border border-[#f05a28]/50 text-[#f05a28] bg-[#f05a28]/10 rounded-full px-4 py-1 text-[11px] font-black w-fit mb-4">
                 Instant Rate Estimator
@@ -198,7 +211,7 @@ export default function GetQuotePage() {
             </form>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col gap-6">
+          <div className="lg:col-span-7 flex flex-col gap-6 reveal-right">
             {!result && !loading && (
               <div className="bg-white rounded-2xl sm:rounded-[2rem] p-8 sm:p-14 flex flex-col items-center justify-center text-center gap-4 flex-1 shadow-sm border border-[#d5dcdb]">
                 <PackageCheck size={56} className="text-[#d5dcdb]" />

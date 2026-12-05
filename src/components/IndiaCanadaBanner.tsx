@@ -21,7 +21,7 @@ export default function IndiaCanadaBanner({
 }: IndiaCanadaBannerProps) {
   return (
     <section className="wrap my-8 sm:my-12">
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0b2f3a] via-[#14434f] to-[#071f26] text-white p-5 sm:p-10 lg:p-16 shadow-2xl border border-white/10">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0b2f3a] via-[#14434f] to-[#071f26] text-white p-5 sm:p-10 lg:p-16 shadow-2xl border border-white/10 reveal-scale">
         <div
           className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#f05a28]/15 blur-3xl pointer-events-none"
           aria-hidden="true"
@@ -32,7 +32,7 @@ export default function IndiaCanadaBanner({
         />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-5 reveal-left delay-100">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#ffd100] bg-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-sm border border-white/15">
                 <Sparkles size={14} className="text-[#ffd100]" />
@@ -104,7 +104,7 @@ export default function IndiaCanadaBanner({
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 reveal-right delay-200">
             <div className="bg-white/10 backdrop-blur-md rounded-2xl border border-white/15 p-6 sm:p-7 space-y-4 shadow-inner">
               <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <div className="flex items-center gap-2">
