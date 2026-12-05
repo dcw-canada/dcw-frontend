@@ -7,7 +7,7 @@ export default function Hero() {
       <section
         className="relative overflow-hidden py-14 sm:py-24 lg:py-32 bg-cover bg-no-repeat"
         style={{
-          backgroundImage: "url('/images/banner-website@2x.png')",
+          backgroundImage: "url('/images/hero-banner.webp')",
           backgroundPosition: "center right",
         }}
       >
