@@ -247,11 +247,15 @@ export default function IndiaToCanadaPage() {
     setCalcResult(null);
 
     if (!calcWeight || Number(calcWeight) <= 0) {
-      setCalcError("Please enter a valid shipment weight in KG.");
+      const msg = "Please enter a valid shipment weight in KG.";
+      setCalcError(msg);
+      toast.error(msg);
       return;
     }
     if (!calcState) {
-      setCalcError("Please select the pickup state in India.");
+      const msg = "Please select the pickup state in India.";
+      setCalcError(msg);
+      toast.error(msg);
       return;
     }
 
@@ -263,12 +267,14 @@ export default function IndiaToCanadaPage() {
       });
       if (data.success) {
         setCalcResult(data.data);
+        toast.success("Rate estimate calculated!");
       }
     } catch (err: any) {
-      setCalcError(
+      const msg =
         err.response?.data?.error ||
-          "Could not fetch rate calculation. Please contact our team directly for an accurate quote."
-      );
+        "Could not fetch rate calculation. Please contact our team directly for an accurate quote.";
+      setCalcError(msg);
+      toast.error(msg);
     } finally {
       setCalcLoading(false);
     }
@@ -344,7 +350,7 @@ Approx Weight: ${weightKg} KG`;
         />
 
         <div className="wrap relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 reveal-left">
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-xs font-semibold text-[#a9c2c6]">
               <Link href="/" className="hover:text-white transition-colors">
@@ -412,7 +418,7 @@ Approx Weight: ${weightKg} KG`;
           </div>
 
           {/* Interactive Live Shipment Progress Card */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 reveal-right">
             <div className="bg-white text-[#0b2f3a] rounded-3xl border border-[#d5dcdb] p-6 sm:p-8 shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0b2f3a] via-[#f05a28] to-[#0b2f3a]" />
 
@@ -474,7 +480,7 @@ Approx Weight: ${weightKg} KG`;
       {/* SECTION 1: Shipping Options */}
       <section id="opts" className="py-16 sm:py-20">
         <div className="wrap space-y-8">
-          <div className="max-w-3xl space-y-2">
+          <div className="max-w-3xl space-y-2 reveal">
             <span className="text-xs font-black uppercase tracking-widest text-[#f05a28]">
               Comprehensive Logistics
             </span>
@@ -489,7 +495,7 @@ Approx Weight: ${weightKg} KG`;
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {/* Card 1: Personal Parcels */}
-            <div className="bg-white rounded-3xl p-7 sm:p-8 border border-[#d5dcdb] shadow-sm flex flex-col justify-between hover:shadow-lg hover:border-[#f05a28]/40 transition-all duration-200">
+            <div className="bg-white rounded-3xl p-7 sm:p-8 border border-[#d5dcdb] shadow-sm flex flex-col justify-between hover:shadow-lg hover:border-[#f05a28]/40 transition-all duration-200 reveal delay-100">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="w-12 h-12 rounded-2xl bg-[#0b2f3a]/5 text-[#f05a28] flex items-center justify-center">
@@ -532,7 +538,7 @@ Approx Weight: ${weightKg} KG`;
             </div>
 
             {/* Card 2: Commercial & E-commerce */}
-            <div className="bg-white rounded-3xl p-7 sm:p-8 border border-[#d5dcdb] shadow-sm flex flex-col justify-between hover:shadow-lg hover:border-[#f05a28]/40 transition-all duration-200">
+            <div className="bg-white rounded-3xl p-7 sm:p-8 border border-[#d5dcdb] shadow-sm flex flex-col justify-between hover:shadow-lg hover:border-[#f05a28]/40 transition-all duration-200 reveal delay-200">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="w-12 h-12 rounded-2xl bg-[#0b2f3a]/5 text-[#f05a28] flex items-center justify-center">
@@ -577,7 +583,7 @@ Approx Weight: ${weightKg} KG`;
             </div>
 
             {/* Card 3: Larger Cargo */}
-            <div className="bg-white rounded-3xl p-7 sm:p-8 border border-[#d5dcdb] shadow-sm flex flex-col justify-between hover:shadow-lg hover:border-[#f05a28]/40 transition-all duration-200">
+            <div className="bg-white rounded-3xl p-7 sm:p-8 border border-[#d5dcdb] shadow-sm flex flex-col justify-between hover:shadow-lg hover:border-[#f05a28]/40 transition-all duration-200 reveal delay-300">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="w-12 h-12 rounded-2xl bg-[#0b2f3a]/5 text-[#f05a28] flex items-center justify-center">
@@ -634,7 +640,7 @@ Approx Weight: ${weightKg} KG`;
         className="bg-gradient-to-br from-[#0b2f3a] via-[#14434f] to-[#071f26] text-white py-16 sm:py-24 border-y border-white/10"
       >
         <div className="wrap space-y-10">
-          <div className="max-w-3xl space-y-2">
+          <div className="max-w-3xl space-y-2 reveal">
             <span className="text-xs font-black uppercase tracking-widest text-[#ffd100]">
               Transparent Pipeline
             </span>
@@ -647,7 +653,7 @@ Approx Weight: ${weightKg} KG`;
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 reveal">
             {/* Step 1 */}
             <div className="bg-white/5 border border-white/15 rounded-2xl p-6 backdrop-blur-sm space-y-3 flex flex-col justify-between">
               <div>
@@ -741,7 +747,7 @@ Approx Weight: ${weightKg} KG`;
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-12 border border-[#d5dcdb] shadow-sm">
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-12 border border-[#d5dcdb] shadow-sm reveal-scale">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Form */}
               <form
@@ -929,7 +935,7 @@ Approx Weight: ${weightKg} KG`;
       {/* SECTION 4: Why Choose DCW - Full Bleed White Band */}
       <section id="why" className="bg-white py-16 sm:py-20 border-y border-[#d5dcdb]">
         <div className="wrap space-y-8">
-          <div className="max-w-3xl space-y-2">
+          <div className="max-w-3xl space-y-2 reveal">
             <span className="text-xs font-black uppercase tracking-widest text-[#f05a28]">
               The DCW Advantage
             </span>
@@ -938,7 +944,7 @@ Approx Weight: ${weightKg} KG`;
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
             <div className="bg-[#eef1f0]/60 rounded-2xl p-7 border border-[#d5dcdb] shadow-sm space-y-3 hover:border-[#f05a28]/40 transition-colors">
               <div className="w-10 h-10 rounded-xl bg-[#0b2f3a]/5 text-[#f05a28] flex items-center justify-center">
                 <PhoneCall size={20} />
@@ -1247,7 +1253,7 @@ Approx Weight: ${weightKg} KG`;
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-[#d5dcdb] shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-[#d5dcdb] shadow-sm reveal-scale">
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <MapPin size={18} className="text-[#f05a28]" />
@@ -1288,7 +1294,7 @@ Approx Weight: ${weightKg} KG`;
       {/* SECTION 8: FAQs - Centered, Symmetrical 2-Column Grid */}
       <section id="faq" className="bg-white py-16 sm:py-24 border-y border-[#d5dcdb]">
         <div className="wrap space-y-10">
-          <div className="text-center max-w-3xl mx-auto space-y-2">
+          <div className="text-center max-w-3xl mx-auto space-y-2 reveal">
             <span className="text-xs font-black uppercase tracking-widest text-[#f05a28] bg-[#f05a28]/10 px-3.5 py-1.5 rounded-full">
               Frequently asked questions
             </span>
@@ -1365,7 +1371,7 @@ Approx Weight: ${weightKg} KG`;
             {/* LEFT: COMPACT FORM */}
             <form
               onSubmit={handleFormSubmit}
-              className="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-8 border border-[#d5dcdb] shadow-sm flex flex-col justify-between space-y-4"
+              className="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-8 border border-[#d5dcdb] shadow-sm flex flex-col justify-between space-y-4 reveal-left"
             >
               {submittedRef && (
                 <div className="p-3 rounded-xl bg-[#1f8a5b]/10 border border-[#1f8a5b]/30 text-[#1f8a5b] text-xs sm:text-sm font-bold flex items-center gap-2">
@@ -1564,7 +1570,7 @@ Approx Weight: ${weightKg} KG`;
             </form>
 
             {/* RIGHT: PREFER TO TALK PANEL (MATCHING EXACT CONTAINER HEIGHT) */}
-            <div className="lg:col-span-4 bg-white rounded-2xl p-6 sm:p-8 border border-[#d5dcdb] shadow-sm flex flex-col justify-between">
+            <div className="lg:col-span-4 bg-white rounded-2xl p-6 sm:p-8 border border-[#d5dcdb] shadow-sm flex flex-col justify-between reveal-right">
               {/* Header & WhatsApp */}
               <div className="space-y-4">
                 <div>
