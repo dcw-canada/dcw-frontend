@@ -28,6 +28,7 @@ import {
   Receipt,
   Menu,
 } from "lucide-react";
+import { toast } from "react-toastify";
 
 export default function AdminPage() {
   const router = useRouter();
@@ -43,6 +44,7 @@ export default function AdminPage() {
 
   const handleLogout = () => {
     if (typeof window !== "undefined") localStorage.removeItem("adminAuth");
+    toast.info("Signed out of Admin Portal.");
     router.replace("/admin/login");
   };
 
@@ -111,6 +113,9 @@ export default function AdminPage() {
                     </div>
                     <button
                       type="button"
+                      onClick={() =>
+                        toast.info("Service catalog editor coming soon.")
+                      }
                       className="bg-[#f05a28] hover:bg-[#c2410c] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md flex items-center gap-2"
                     >
                       <Plus size={15} /> Add Service
@@ -270,6 +275,9 @@ export default function AdminPage() {
                     </div>
                     <button
                       type="button"
+                      onClick={() =>
+                        toast.info("Promotional offers builder coming soon.")
+                      }
                       className="bg-[#f05a28] hover:bg-[#c2410c] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md flex items-center gap-2"
                     >
                       <Plus size={15} /> Create Offer
