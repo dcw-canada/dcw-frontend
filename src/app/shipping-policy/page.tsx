@@ -53,7 +53,7 @@ export default function ShippingPolicyPage() {
               ← Back to Home
             </Link>
 
-            <div className="rounded-2xl overflow-hidden border border-[#d5dcdb] shadow-sm mb-6 bg-[#0b2f3a]">
+            <div className="rounded-2xl overflow-hidden border border-[#d5dcdb] shadow-sm mb-6 bg-[#0b2f3a] reveal-scale">
               <img
                 src="/images/shipping-policy/01-hero-shipping-policy.svg"
                 alt="DCW Solutions Shipping Policy: India to Canada, customs, warehousing and delivery"
@@ -74,7 +74,7 @@ export default function ShippingPolicyPage() {
           {/* Table of Contents */}
           <nav
             aria-label="On this page"
-            className="bg-white border border-[#d5dcdb] border-l-4 border-l-[#f05a28] rounded-xl p-5 sm:p-6 mb-10 shadow-sm"
+            className="bg-white border border-[#d5dcdb] border-l-4 border-l-[#f05a28] rounded-xl p-5 sm:p-6 mb-10 shadow-sm reveal"
           >
             <p className="text-xs font-extrabold uppercase tracking-widest text-[#0b2f3a] mb-3">
               On this page
