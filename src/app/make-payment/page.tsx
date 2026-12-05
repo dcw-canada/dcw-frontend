@@ -91,7 +91,7 @@ export default function MakePaymentPage() {
         {/* Top Navy Header Strip */}
         <section className="bg-[#0b2f3a] text-white border-b border-white/10">
           <div className="wrap py-8 sm:py-14">
-            <div className="max-w-3xl">
+            <div className="max-w-3xl reveal">
               <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest text-[#ffd100] mb-4">
                 <Lock size={13} />
                 <span>Secure Customs &amp; Duty Settlement</span>
@@ -112,7 +112,7 @@ export default function MakePaymentPage() {
           <div className="wrap relative z-10 py-8 sm:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             {/* Left Column: Payment Form Card */}
-            <div className="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-[#d5dcdb] shadow-sm p-5 sm:p-10">
+            <div className="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-[#d5dcdb] shadow-sm p-5 sm:p-10 reveal-left">
               {submittedRef ? (
                 <div className="py-6 text-center space-y-5">
                   <div className="w-16 h-16 rounded-2xl bg-[#1f8a5b]/10 text-[#1f8a5b] flex items-center justify-center mx-auto">
@@ -356,7 +356,7 @@ export default function MakePaymentPage() {
             </div>
 
             {/* Right Column: Payment Summary & Trust Info */}
-            <aside className="lg:col-span-5 space-y-6">
+            <aside className="lg:col-span-5 space-y-6 reveal-right delay-100">
               {/* Live Summary Card */}
               <div className="bg-[#0b2f3a] text-white rounded-3xl p-6 sm:p-8 shadow-md">
                 <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
