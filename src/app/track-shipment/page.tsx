@@ -20,6 +20,7 @@ import {
   HelpCircle,
   Building2,
 } from "lucide-react";
+import { toast } from "react-toastify";
 
 export default function TrackShipmentPage() {
   const [trackingNumber, setTrackingNumber] = useState("");
@@ -27,8 +28,12 @@ export default function TrackShipmentPage() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!trackingNumber.trim()) return;
+    if (!trackingNumber.trim()) {
+      toast.error("Please enter a tracking or reference number.");
+      return;
+    }
     setSearched(true);
+    toast.info(`Tracking lookup loaded for ${trackingNumber.trim()}`);
   };
 
   const steps = [
@@ -75,7 +80,7 @@ export default function TrackShipmentPage() {
             }}
           />
 
-          <div className="wrap relative z-10 max-w-4xl text-center">
+          <div className="wrap relative z-10 max-w-4xl text-center reveal">
             <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#ffd100] bg-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-sm border border-white/10 mb-4">
               <Sparkles size={14} /> Real-Time Inbound Visibility
             </span>
@@ -193,7 +198,7 @@ export default function TrackShipmentPage() {
 
           {/* Standard 4-Stage Inbound Process */}
           <div>
-            <div className="text-center max-w-2xl mx-auto mb-10">
+            <div className="text-center max-w-2xl mx-auto mb-10 reveal">
               <span className="text-xs font-bold uppercase tracking-widest text-[#f05a28]">
                 Shipment Journey
               </span>
@@ -211,7 +216,7 @@ export default function TrackShipmentPage() {
                 return (
                   <div
                     key={s.title}
-                    className="group bg-white p-6 rounded-2xl border border-[#d5dcdb] hover:border-[#b0bcba] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 relative flex flex-col justify-between"
+                    className={`group bg-white p-6 rounded-2xl border border-[#d5dcdb] hover:border-[#b0bcba] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 relative flex flex-col justify-between reveal delay-${Math.min(400, (idx + 1) * 100)}`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4">
@@ -235,7 +240,7 @@ export default function TrackShipmentPage() {
 
           {/* Direct Assistance Support Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="group bg-white p-8 rounded-3xl border border-[#d5dcdb] hover:border-[#b0bcba] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+            <div className="group bg-white p-6 sm:p-8 rounded-3xl border border-[#d5dcdb] hover:border-[#b0bcba] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between reveal-left">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-[#f05a28]">
                   Courier Consolidation Bags
@@ -258,7 +263,7 @@ export default function TrackShipmentPage() {
               </div>
             </div>
 
-            <div className="group bg-white p-8 rounded-3xl border border-[#d5dcdb] hover:border-[#b0bcba] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+            <div className="group bg-white p-6 sm:p-8 rounded-3xl border border-[#d5dcdb] hover:border-[#b0bcba] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between reveal-right">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-[#1f8a5b]">
                   Commercial Freight
