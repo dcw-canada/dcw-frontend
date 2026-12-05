@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import api from "@/lib/api";
 import { jsPDF } from "jspdf";
+import { toast } from "react-toastify";
 
 const INDIAN_STATES = [
   { value: "PB", label: "Punjab" },
@@ -128,8 +129,11 @@ export default function BookShipmentPage() {
   const chargeableWeight = Math.ceil(Math.max(totalWeight, totalVolWt));
 
   const handleCalculateRate = async () => {
-    if (!shipper.shipperState)
-      return setError("Please select the pickup state in India.");
+    if (!shipper.shipperState) {
+      const msg = "Please select the pickup state in India.";
+      toast.error(msg);
+      return setError(msg);
+    }
     setError("");
     setLoading(true);
     try {
@@ -140,9 +144,12 @@ export default function BookShipmentPage() {
       if (data.success) {
         setRateResult(data.data);
         setStep(4);
+        toast.success("Shipping rate calculated!");
       }
     } catch (err: any) {
-      setError(err.response?.data?.error || "Failed to calculate rate.");
+      const msg = err.response?.data?.error || "Failed to calculate rate.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -162,9 +169,14 @@ export default function BookShipmentPage() {
       if (data.success) {
         setBookingSuccess(data.booking);
         setStep(5);
+        toast.success(
+          `Shipment booked! AWB: ${data.booking?.awbNo || "Confirmed"}`,
+        );
       }
     } catch (err: any) {
-      setError(err.response?.data?.error || "Failed to confirm booking.");
+      const msg = err.response?.data?.error || "Failed to confirm booking.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -576,6 +588,7 @@ export default function BookShipmentPage() {
       "-",
     );
     pdf.save(`shipment-booking-${awbNo}.pdf`);
+    toast.success("Booking confirmation PDF downloaded.");
   };
 
   const inp =
@@ -781,7 +794,9 @@ export default function BookShipmentPage() {
                     !shipper.shipperState ||
                     !shipper.shipperCity
                   ) {
-                    setError("Please fill required pickup fields.");
+                    const msg = "Please fill required pickup fields.";
+                    setError(msg);
+                    toast.error(msg);
                     return;
                   }
                   setError("");
@@ -930,7 +945,9 @@ export default function BookShipmentPage() {
                     !receiver.receiverCity ||
                     !receiver.receiverZipcode
                   ) {
-                    setError("Please fill required delivery fields.");
+                    const msg = "Please fill required delivery fields.";
+                    setError(msg);
+                    toast.error(msg);
                     return;
                   }
                   setError("");
