@@ -17,7 +17,6 @@ import {
   Download,
 } from "lucide-react";
 import api from "@/lib/api";
-import { jsPDF } from "jspdf";
 import { toast } from "react-toastify";
 
 const INDIAN_STATES = [
@@ -182,7 +181,8 @@ export default function BookShipmentPage() {
     }
   };
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
+    const { jsPDF } = await import("jspdf");
     const pdf = new jsPDF({ unit: "mm", format: "a4" });
     const pageWidth = pdf.internal.pageSize.getWidth();
     const pageHeight = pdf.internal.pageSize.getHeight();
